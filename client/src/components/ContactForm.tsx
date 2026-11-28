@@ -154,6 +154,28 @@ export default function ContactForm({ socials }: ContactFormProps) {
               </a>
             )}
           </div>
+
+          <a
+            href="https://a2sultra.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glare-hover p-4 rounded-2xl border flex items-center justify-between gap-3 hover:opacity-90 transition-opacity"
+            style={{
+              backgroundColor: "var(--surface)",
+              borderColor: "rgba(79, 161, 255, 0.25)",
+              color: "var(--color-ink)",
+            }}
+          >
+            <div>
+              <div className="text-[11px] font-mono uppercase" style={{ color: "var(--color-brand)" }}>
+                Business Partner
+              </div>
+              <div className="text-sm font-bold mt-0.5">
+                a2sultra.com — Website Bisnis & Solusi Digital
+              </div>
+            </div>
+            <ArrowUpRight className="w-4 h-4 shrink-0" style={{ color: "var(--color-brand)" }} />
+          </a>
         </div>
 
         {/* Right: Form Card */}

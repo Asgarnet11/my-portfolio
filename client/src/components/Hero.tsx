@@ -5,6 +5,7 @@ import {
   Building2,
   Code2,
   Database,
+  Globe,
   Mail,
   MapPin,
   Terminal,
@@ -169,6 +170,15 @@ export default function Hero({
                 LinkedIn ↗
               </a>
             )}
+            <a
+              href="https://a2sultra.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+              style={{ color: "var(--color-brand)" }}
+            >
+              a2sultra.com ↗
+            </a>
           </div>
         </div>
 
@@ -232,7 +242,7 @@ export default function Hero({
       </div>
 
       {/* Bottom Highlights Strip so Home feels rich & complete */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <button
           type="button"
           onClick={() => onNavigate?.(2)}
@@ -316,6 +326,36 @@ export default function Hero({
             </div>
           </div>
         </button>
+
+        <a
+          href="https://a2sultra.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="glare-hover p-4 rounded-2xl border text-left flex items-start gap-3.5 transition-colors hover:opacity-90"
+          style={{
+            backgroundColor: "var(--surface)",
+            borderColor: "rgba(79, 161, 255, 0.25)",
+          }}
+        >
+          <div
+            className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+            style={{
+              backgroundColor: "var(--badge-bg)",
+              color: "var(--color-brand)",
+            }}
+          >
+            <Globe className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-sm font-bold flex items-center gap-1" style={{ color: "var(--color-ink)" }}>
+              <span>a2sultra.com</span>
+              <ArrowUpRight className="w-3.5 h-3.5" style={{ color: "var(--color-brand)" }} />
+            </div>
+            <div className="text-xs mt-0.5" style={{ color: "var(--color-muted)" }}>
+              Website Bisnis & Kolaborasi Layanan Digital
+            </div>
+          </div>
+        </a>
       </div>
     </section>
   );
