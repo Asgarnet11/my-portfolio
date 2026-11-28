@@ -1,4 +1,4 @@
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useState, useRef, lazy, Suspense } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { api } from "../../lib/api";
 import Navbar from "../../components/Navbar";
@@ -32,6 +32,8 @@ interface Section {
   data: SectionData;
   is_active: boolean;
 }
+
+const SECTION_NAMES = ["ABOUT", "TOOLS", "EXPERIENCE", "PROJECTS", "CONTACT"];
 
 const DEFAULT_SECTIONS: Record<string, Section> = {
   hero: {
@@ -93,12 +95,35 @@ export default function Home() {
     useState<Record<string, Section>>(DEFAULT_SECTIONS);
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const transitionTimerRef = useRef<number | null>(null);
 
   const navigateTo = (index: number) => {
-    if (index === activeIndex || index < 0 || index > 4) return;
+    if (index === activeIndex || isTransitioning || index < 0 || index > 4) {
+      return;
+    }
     setDirection(index > activeIndex ? 1 : -1);
-    setActiveIndex(index);
+    setIsTransitioning(true);
+
+    window.setTimeout(() => {
+      setActiveIndex(index);
+    }, 320);
+
+    if (transitionTimerRef.current) {
+      window.clearTimeout(transitionTimerRef.current);
+    }
+    transitionTimerRef.current = window.setTimeout(() => {
+      setIsTransitioning(false);
+    }, 820);
   };
+
+  useEffect(() => {
+    return () => {
+      if (transitionTimerRef.current) {
+        window.clearTimeout(transitionTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -154,17 +179,49 @@ export default function Home() {
 
       <Navbar activeSection={activeIndex} onNavigate={navigateTo} />
 
+      {/* Reference-Style Section Transition Curtain */}
+      <AnimatePresence>
+        {isTransitioning && (
+          <motion.div
+            key={`curtain-${activeIndex}`}
+            initial={{ y: "100%" }}
+            animate={{ y: ["100%", "0%", "0%", "-100%"] }}
+            transition={{
+              duration: 0.82,
+              times: [0, 0.35, 0.62, 1],
+              ease: [0.76, 0, 0.24, 1],
+            }}
+            className="fixed inset-0 z-[900] flex items-center justify-center pointer-events-none select-none overflow-hidden"
+            style={{
+              backgroundColor: "var(--color-brand)",
+              color: "#09131f",
+            }}
+          >
+            <motion.span
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="text-5xl sm:text-7xl md:text-8xl tracking-wider uppercase text-center px-4"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              {SECTION_NAMES[activeIndex]}
+            </motion.span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Interactive Stage Container */}
       <main className="relative z-10 w-full h-full">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
             key={activeIndex}
             custom={direction}
-            initial={{ opacity: 0, y: direction * 36 }}
+            initial={{ opacity: 0, y: direction * 40 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: direction * -36 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full h-full overflow-y-auto custom-scrollbar pt-20 pb-28 px-4 sm:px-8"
+            exit={{ opacity: 0, y: direction * -40 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full h-full overflow-y-auto custom-scrollbar pt-20 pb-28 px-4 sm:px-8 scroll-smooth"
           >
             <div className="max-w-6xl mx-auto min-h-full flex flex-col justify-center">
               {activeIndex === 0 && (

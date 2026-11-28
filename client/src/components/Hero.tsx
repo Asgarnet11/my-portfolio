@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Mail, MapPin, Terminal } from "lucide-react";
+import {
+  ArrowUpRight,
+  Building2,
+  Code2,
+  Database,
+  Mail,
+  MapPin,
+  Terminal,
+} from "lucide-react";
 
 interface HeroProps {
   title?: string;
@@ -49,10 +57,10 @@ export default function Hero({
   }, []);
 
   return (
-    <section className="py-6 sm:py-10">
+    <section className="py-4 sm:py-8 space-y-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         {/* Left Column: Identity, Rotating Role & Actions */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 space-y-5">
           <div
             className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border text-xs font-medium"
             style={{
@@ -68,7 +76,7 @@ export default function Hero({
             <span>{data?.statusBadge || "Magang Hub BPVP Kendari • Prakom"}</span>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             <h1
               className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]"
               style={{ color: "var(--color-ink)" }}
@@ -101,7 +109,7 @@ export default function Hero({
               "Lulusan Sistem Informasi yang berfokus pada rekayasa aplikasi web, arsitektur backend, tata kelola database, dan antarmuka responsif untuk kebutuhan institusi dan bisnis."}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3.5 pt-2">
+          <div className="flex flex-wrap items-center gap-3.5 pt-1">
             <button
               type="button"
               onClick={() => onNavigate?.(3)}
@@ -132,7 +140,7 @@ export default function Hero({
 
           {/* Quick Social Links */}
           <div
-            className="flex flex-wrap items-center gap-5 pt-3 text-xs font-mono"
+            className="flex flex-wrap items-center gap-5 pt-2 text-xs font-mono"
             style={{ color: "var(--color-muted)" }}
           >
             <span className="inline-flex items-center gap-1.5">
@@ -164,28 +172,44 @@ export default function Hero({
           </div>
         </div>
 
-        {/* Right Column: Glare Portrait Card */}
+        {/* Right Column: Glare Portrait Card with Ambient Halo */}
         <div className="lg:col-span-5 flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-[340px]">
+          <div className="relative w-full max-w-[360px]">
             <div
               className="glare-hover rounded-2xl p-3 border"
               style={{
                 backgroundColor: "var(--bg-surface)",
                 borderColor: "rgba(79, 161, 255, 0.25)",
-                boxShadow: "0 24px 60px -15px rgba(79, 161, 255, 0.2)",
+                boxShadow: "0 24px 60px -15px rgba(79, 161, 255, 0.22)",
               }}
             >
-              <div className="relative overflow-hidden rounded-xl aspect-[4/5]">
+              <div
+                className="relative overflow-hidden rounded-xl aspect-[4/4] flex items-end justify-center"
+                style={{
+                  background:
+                    "radial-gradient(circle at 50% 35%, rgba(79, 161, 255, 0.22), rgba(20, 21, 22, 0.95) 75%)",
+                }}
+              >
                 <img
                   src={imgSrc}
                   onError={() =>
-                    setImgSrc("https://picsum.photos/id/229/600/750")
+                    setImgSrc("https://picsum.photos/id/229/600/600")
                   }
                   alt="Muh Asgar Fatwahyudi"
                   width={600}
-                  height={750}
-                  className="w-full h-full object-cover"
+                  height={600}
+                  className="w-full h-full object-cover object-top"
                 />
+                <div
+                  className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-mono backdrop-blur-md border"
+                  style={{
+                    backgroundColor: "rgba(20, 21, 22, 0.72)",
+                    borderColor: "rgba(79, 161, 255, 0.3)",
+                    color: "#8ec5ff",
+                  }}
+                >
+                  Prakom • BPVP Kendari
+                </div>
               </div>
 
               <div className="pt-3 px-1 flex items-center justify-between text-xs">
@@ -195,16 +219,103 @@ export default function Hero({
                     style={{ color: "var(--color-brand)" }}
                   />
                   <span className="font-semibold" style={{ color: "var(--color-ink)" }}>
-                    Laravel • React • TS
+                    Laravel • React • TypeScript
                   </span>
                 </div>
                 <span className="font-mono" style={{ color: "var(--color-brand)" }}>
-                  v2.0
+                  2026
                 </span>
               </div>
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Bottom Highlights Strip so Home feels rich & complete */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <button
+          type="button"
+          onClick={() => onNavigate?.(2)}
+          className="glare-hover p-4 rounded-2xl border text-left flex items-start gap-3.5 cursor-pointer transition-colors"
+          style={{
+            backgroundColor: "var(--surface)",
+            borderColor: "var(--border-color)",
+          }}
+        >
+          <div
+            className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+            style={{
+              backgroundColor: "var(--badge-bg)",
+              color: "var(--color-brand)",
+            }}
+          >
+            <Building2 className="w-4 h-4" />
+          </div>
+          <div>
+            <div className="text-sm font-bold" style={{ color: "var(--color-ink)" }}>
+              BPVP Kendari
+            </div>
+            <div className="text-xs mt-0.5" style={{ color: "var(--color-muted)" }}>
+              Pranata Komputer — Sistem MCS, PRODIK & Streamlit
+            </div>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onNavigate?.(1)}
+          className="glare-hover p-4 rounded-2xl border text-left flex items-start gap-3.5 cursor-pointer transition-colors"
+          style={{
+            backgroundColor: "var(--surface)",
+            borderColor: "var(--border-color)",
+          }}
+        >
+          <div
+            className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+            style={{
+              backgroundColor: "var(--badge-bg)",
+              color: "var(--color-brand)",
+            }}
+          >
+            <Code2 className="w-4 h-4" />
+          </div>
+          <div>
+            <div className="text-sm font-bold" style={{ color: "var(--color-ink)" }}>
+              Full-Stack & API
+            </div>
+            <div className="text-xs mt-0.5" style={{ color: "var(--color-muted)" }}>
+              PHP/Laravel, TypeScript, React, Node.js
+            </div>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onNavigate?.(3)}
+          className="glare-hover p-4 rounded-2xl border text-left flex items-start gap-3.5 cursor-pointer transition-colors"
+          style={{
+            backgroundColor: "var(--surface)",
+            borderColor: "var(--border-color)",
+          }}
+        >
+          <div
+            className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+            style={{
+              backgroundColor: "var(--badge-bg)",
+              color: "var(--color-brand)",
+            }}
+          >
+            <Database className="w-4 h-4" />
+          </div>
+          <div>
+            <div className="text-sm font-bold" style={{ color: "var(--color-ink)" }}>
+              Data & Monitoring
+            </div>
+            <div className="text-xs mt-0.5" style={{ color: "var(--color-muted)" }}>
+              PostgreSQL, MySQL, Dashboard & Validasi Data
+            </div>
+          </div>
+        </button>
       </div>
     </section>
   );
