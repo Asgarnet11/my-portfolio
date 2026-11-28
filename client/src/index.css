@@ -6,117 +6,124 @@ html {
 }
 
 /* -------------------------------------------------------------
-   THEME 1 (DEFAULT / MAIN): SUPERHUMAN (Tema-utama.MD Reference)
-   Golden hour editorial dashboard with warm parchment & wine
+   THEME 1 (DEFAULT): BOTTLE INK & YELLOW (Monumental Editorial)
+   Off-white ground, deep bottle green ink, crisp yellow accent
    ------------------------------------------------------------- */
 :root,
 [data-theme="editorial"],
 [data-theme="light"],
 [data-theme="modern"] {
-  --font-heading: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-heading: "Boska", Georgia, serif;
+  --font-body: "Boska", Georgia, serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Color Tokens (Tema-utama.MD) */
-  --color-midnight-wine: #421d24;
-  --color-royal-violet: #714cb6;
-  --color-lilac-mist: #d4c7ff;
-  --color-deep-lagoon: #0c4243;
-  --color-warm-parchment: #f2f0eb;
-  --color-soft-mist: #e3e3e2;
-  --color-ink-charcoal: #292827;
-  --color-stone-gray: #666666;
-  --color-paper-white: #ffffff;
+  /* Fluid Type Scale */
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
 
-  /* Semantic UI Tokens */
-  --bg-primary: #f2f0eb;             /* Warm Parchment base canvas */
-  --bg-surface: #ffffff;             /* Paper White card surface */
-  --bg-surface-elevated: #faf8f5;    /* Subtle elevated surface */
-  --bg-nav: rgba(242, 240, 235, 0.92);
-  --color-ink: #292827;              /* Ink Charcoal primary text */
-  --color-muted: #666666;            /* Stone Gray secondary text */
-  --color-primary: #421d24;          /* Midnight Wine primary CTA */
-  --color-accent: #714cb6;           /* Royal Violet links & tags */
-  --color-secondary: #d4c7ff;        /* Lilac Mist */
-  --on-accent: #ffffff;              /* Crisp white text on wine/violet */
-  --on-secondary: #292827;           /* Charcoal on lilac */
+  /* Palette Tokens */
+  --bg: #f7f7f7;
+  --surface: #ebebeb;
+  --ink: #0d2a1c;
+  --muted: #5f6b64;
+  --accent: #f6e016;
+  --accent-ink: #0d2a1c;
+  --field-1: #f6e016;
+  --field-1-ink: #0d2a1c;
 
-  /* Borders & Shadows (Tema-utama: hairline borders, no heavy shadows) */
-  --border-color: #e3e3e2;           /* Soft Mist hairline border */
-  --border-subtle: rgba(41, 40, 39, 0.08);
-  --border-width: 1px;
-  --border-radius: 16px;             /* Card radius */
-  --control-radius: 16px;            /* Button radius */
-  --pill-radius: 999px;              /* Pill radius */
-  --box-shadow: 0 1px 3px rgba(41, 40, 39, 0.03), 0 0 0 1px #e3e3e2;
-  --box-shadow-hover: 0 8px 24px -4px rgba(66, 29, 36, 0.08), 0 0 0 1px #714cb6;
+  /* Semantic UI Tokens (shared with Admin & Modals) */
+  --bg-primary: #f7f7f7;
+  --bg-surface: #ebebeb;
+  --bg-surface-elevated: #e2e2e2;
+  --bg-nav: #f7f7f7;
+  --color-ink: #0d2a1c;
+  --color-muted: #5f6b64;
+  --color-primary: #0d2a1c;
+  --color-accent: #f6e016;
+  --color-secondary: #ebebeb;
+  --on-accent: #0d2a1c;
+  --on-secondary: #0d2a1c;
 
-  /* Badges & Accents */
-  --badge-bg: #d4c7ff;
-  --badge-border: rgba(41, 40, 39, 0.15);
-  --badge-dot: #421d24;
-  --badge-text: #292827;
-  --card-glow: radial-gradient(circle, rgba(212, 199, 255, 0.4) 0%, rgba(113, 76, 182, 0.05) 60%, transparent 75%);
+  --border-color: rgba(13, 42, 28, 0.14);
+  --border-subtle: rgba(13, 42, 28, 0.08);
+  --border-radius: 0px;
+  --control-radius: 4px;
+  --box-shadow: none;
+  --box-shadow-hover: none;
+
+  --badge-bg: #ebebeb;
+  --badge-border: rgba(13, 42, 28, 0.16);
+  --badge-dot: #0d2a1c;
+  --badge-text: #0d2a1c;
 
   --error-bg: #fee2e2;
-  --error-text: #b91c1c;
+  --error-text: #991b1b;
 }
 
 /* -------------------------------------------------------------
-   THEME 2 (DARK COMPANION): DOPE.SECURITY (Modern-Design.MD Reference)
-   Midnight terminal with violet beacons & hairline borders
+   THEME 2 (DARK COMPANION): DEEP BOTTLE NIGHT
+   Deep forest-black ground, crisp off-white ink, yellow accent
    ------------------------------------------------------------- */
 [data-theme="terminal"],
 [data-theme="dark"],
 [data-theme="neuform"],
 [data-theme="pixel"] {
-  --font-heading: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-heading: "Boska", Georgia, serif;
+  --font-body: "Boska", Georgia, serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Color Tokens (Modern-Design.MD) */
-  --color-near-black: #090909;
-  --color-almost-white: #f7f9fa;
-  --color-soft-white: #f0f0f0;
-  --color-steel: #828384;
-  --color-graphite: #474747;
-  --color-iron: #423738;
-  --color-ash: #6b6b6b;
-  --color-signal-violet: #af50ff;
-  --color-lavender-mist: #e1bdff;
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
 
-  /* Semantic UI Tokens */
-  --bg-primary: #090909;             /* Void Canvas */
-  --bg-surface: #121215;             /* Flat card surface */
-  --bg-surface-elevated: #1a1a20;    /* Elevated surface */
-  --bg-nav: rgba(18, 18, 21, 0.88);
-  --color-ink: #f7f9fa;              /* Paper-white text on dark */
-  --color-muted: #828384;            /* Steel muted text */
-  --color-primary: #af50ff;          /* Signal Violet */
-  --color-accent: #af50ff;           /* Signal Violet Glow & Accent */
-  --color-secondary: #e1bdff;        /* Lavender Mist */
-  --on-accent: #090909;              /* Dark text on violet */
-  --on-secondary: #090909;
+  --bg: #081810;
+  --surface: #0f261b;
+  --ink: #f7f7f7;
+  --muted: #a3b3aa;
+  --accent: #f6e016;
+  --accent-ink: #0d2a1c;
+  --field-1: #f6e016;
+  --field-1-ink: #0d2a1c;
 
-  /* Borders & Shadows */
-  --border-color: rgba(247, 249, 250, 0.12);
-  --border-subtle: rgba(247, 249, 250, 0.08);
-  --border-width: 1px;
-  --border-radius: 19.2px;           /* Modern-Design Card radius */
-  --control-radius: 8px;             /* Modern-Design Button radius */
-  --pill-radius: 1584px;             /* Modern-Design Pill radius */
-  --box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(247, 249, 250, 0.08);
-  --box-shadow-hover: 0 16px 40px -4px rgba(175, 80, 255, 0.22), 0 0 0 1px rgba(175, 80, 255, 0.4);
+  --bg-primary: #081810;
+  --bg-surface: #0f261b;
+  --bg-surface-elevated: #163325;
+  --bg-nav: #081810;
+  --color-ink: #f7f7f7;
+  --color-muted: #a3b3aa;
+  --color-primary: #f6e016;
+  --color-accent: #f6e016;
+  --color-secondary: #0f261b;
+  --on-accent: #0d2a1c;
+  --on-secondary: #f7f7f7;
 
-  /* Badges & Telemetry */
-  --badge-bg: rgba(175, 80, 255, 0.1);
-  --badge-border: rgba(175, 80, 255, 0.28);
-  --badge-dot: #af50ff;
-  --badge-text: #e1bdff;
-  --card-glow: radial-gradient(circle, rgba(175, 80, 255, 0.18) 0%, rgba(225, 189, 255, 0.06) 50%, transparent 75%);
+  --border-color: rgba(247, 247, 247, 0.16);
+  --border-subtle: rgba(247, 247, 247, 0.08);
+  --border-radius: 0px;
+  --control-radius: 4px;
+  --box-shadow: none;
+  --box-shadow-hover: none;
+
+  --badge-bg: #0f261b;
+  --badge-border: rgba(247, 247, 247, 0.18);
+  --badge-dot: #f6e016;
+  --badge-text: #f7f7f7;
 
   --error-bg: #2d1217;
-  --error-text: #ff4b68;
+  --error-text: #fca5a5;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--step-body);
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Smooth transitions for theme switching */
@@ -126,42 +133,25 @@ section,
 nav,
 header,
 footer,
-div,
 button,
 a,
 input,
 textarea {
   transition:
     background-color 0.25s ease,
-    border-color 0.25s ease,
     color 0.25s ease,
-    box-shadow 0.25s ease;
+    opacity 0.25s ease;
 }
 
-/* Stamped Section Monospace Voice */
-.section-stamp {
-  font-family: var(--font-mono);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-/* Subtle Editorial Headline weight 460 */
-.font-editorial-heading {
-  font-family: var(--font-heading);
-  font-weight: 460;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
-}
-
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  50% {
-    transform: translateY(-8px);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-}
-
-.animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
 }

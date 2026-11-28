@@ -3,38 +3,7 @@ import { api } from "../../lib/api";
 import Navbar from "../../components/Navbar";
 import Hero from "../../components/Hero";
 import About from "../../components/About";
-import { ArrowUpRight, ShieldCheck, Mail, Building2 } from "lucide-react";
-
-const GithubIcon = ({ className = "w-3.5 h-3.5" }: { className?: string }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-    <path d="M9 18c-4.51 2-5-2-7-2" />
-  </svg>
-);
-
-const LinkedinIcon = ({ className = "w-3.5 h-3.5" }: { className?: string }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect x="2" y="9" width="4" height="12" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
+import { ArrowUpRight } from "lucide-react";
 
 const Experience = lazy(() => import("../../components/Experience"));
 const Projects = lazy(() => import("../../components/Projects"));
@@ -68,8 +37,9 @@ const DEFAULT_SECTIONS: Record<string, Section> = {
   hero: {
     id: "default-hero",
     key: "hero",
-    title: "Hi, saya Muh Asgar Fatwahyudi",
-    subtitle: "Membangun arsitektur backend andal & antarmuka web responsif.",
+    title: "Muh Asgar Fatwahyudi",
+    subtitle:
+      "Web Developer & Pranata Komputer di BPVP Kendari. Membangun arsitektur backend andal & antarmuka web responsif.",
     data: {
       avatarUrl:
         "https://relxttjsqsvhesreewha.supabase.co/storage/v1/object/public/portfolio-assets/projects/1789713386781-953399969.webp",
@@ -84,10 +54,11 @@ const DEFAULT_SECTIONS: Record<string, Section> = {
   about: {
     id: "default-about",
     key: "about",
-    title: "Mewujudkan Sistem Informasi yang Terstruktur & Andal",
-    subtitle: "Dedikasi rekayasa perangkat lunak dan manajemen data sistem informasi.",
+    title: "Profil & Fokus",
+    subtitle:
+      "Dedikasi rekayasa perangkat lunak dan manajemen data sistem informasi.",
     data: {
-      bio: "Saya adalah lulusan Sistem Informasi yang berfokus pada Web Development, Arsitektur Sistem, dan Pengelolaan Database. Saat ini saya menjalani magang hub sebagai Pranata Komputer (Prakom) di BPVP Kendari, berpartisipasi dalam perancangan dan pemeliharaan aplikasi web, dashboard monitoring, serta integrasi API guna mendukung digitalisasi proses kerja.\n\nSaya memiliki keahlian teknis dalam PHP, Laravel, TypeScript, React, Next.js, Node.js, Express, PostgreSQL, MySQL, dan Tailwind CSS. Pengalaman ini memperkuat dedikasi saya dalam ketelitian kode, keandalan sistem, dan pemecahan masalah yang berorientasi pada kemudahan pengguna.",
+      bio: "Muh Asgar Fatwahyudi adalah lulusan Sistem Informasi yang berfokus pada Web Development, Arsitektur Sistem, dan Pengelolaan Database. Saat ini menjalani Magang Hub sebagai Pranata Komputer (Prakom) di BPVP Kendari, merancang aplikasi web, dashboard monitoring, serta integrasi API guna mendukung digitalisasi proses kerja.\n\nBerpengalaman dalam PHP, Laravel, TypeScript, React, Next.js, Node.js, Express, PostgreSQL, MySQL, dan Tailwind CSS dengan ketelitian pada arsitektur sistem dan kemudahan pengguna.",
       skills: [
         "TypeScript",
         "React",
@@ -155,15 +126,15 @@ export default function Home() {
 
   return (
     <div
-      className="min-h-screen overflow-x-clip transition-colors duration-300"
+      className="min-h-[100svh] overflow-x-clip transition-colors duration-300"
       style={{
-        backgroundColor: "var(--bg-primary, #f2f0eb)",
-        color: "var(--color-ink, #292827)",
+        backgroundColor: "var(--bg)",
+        color: "var(--ink)",
       }}
     >
       <Navbar />
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <main>
         {heroSec?.is_active && (
           <Hero
             title={heroSec.title}
@@ -176,168 +147,140 @@ export default function Home() {
           <About
             title={aboutSec.title}
             subtitle={aboutSec.subtitle}
+            avatarUrl={heroSec?.data?.avatarUrl}
             data={aboutSec.data}
           />
         )}
+
+        <Suspense fallback={null}>
+          <Projects />
+        </Suspense>
 
         <Suspense fallback={null}>
           <Experience />
         </Suspense>
 
         <Suspense fallback={null}>
-          <Projects />
-        </Suspense>
-
-        {/* Dark Feature Band: Deep Lagoon (#0c4243) — Tema-utama.MD Signature */}
-        <section className="py-14 sm:py-20">
-          <div
-            className="rounded-3xl p-8 sm:p-12 relative overflow-hidden text-white shadow-md"
-            style={{
-              backgroundColor: "var(--color-deep-lagoon, #0c4243)",
-            }}
-          >
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
-              <div className="md:col-span-8 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-[460] bg-white/10 text-white/90 border border-white/20">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>Komitmen Teknis & Rekayasa Perangkat Lunak</span>
-                </div>
-                <h3 className="text-2xl sm:text-4xl font-[460] tracking-[-0.025em] leading-tight text-white">
-                  Menghadirkan Solusi Digital yang Bersih, Andal, dan Berdampak Nyata.
-                </h3>
-                <p className="text-sm sm:text-base text-white/80 max-w-2xl font-normal leading-relaxed">
-                  Menggabungkan standar rekayasa perangkat lunak modern untuk menghadirkan solusi digital yang aplikatif dan mudah digunakan di lingkungan BPVP Kendari.
-                </p>
-              </div>
-              <div className="md:col-span-4 flex md:justify-end">
-                <a
-                  href="#contact-form"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-xs sm:text-sm font-[460] transition-all duration-200 cursor-pointer border border-white/40 hover:bg-white hover:text-[#0c4243] text-white shadow-sm"
-                >
-                  <span>Mulai Diskusi</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <Suspense fallback={null}>
           <ContactForm />
         </Suspense>
       </main>
 
-      {/* Footer: Full-bleed Midnight Wine (#421d24) — Tema-utama.MD Signature */}
+      {/* Footer: Columns above, monumental wordmark below */}
       <footer
-        className="mt-20 border-t transition-colors duration-300"
+        className="w-full px-6 sm:px-8 pt-14 pb-6 flex flex-col justify-between min-h-[75svh]"
         style={{
-          backgroundColor: "var(--color-primary, #421d24)",
-          color: "var(--on-accent, #ffffff)",
-          borderColor: "rgba(255, 255, 255, 0.1)",
+          backgroundColor: "#0d2a1c",
+          color: "#f7f7f7",
+          fontFamily: "var(--font-body)",
         }}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-            {/* Kolom 1: Profil */}
-            <div className="md:col-span-5 space-y-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center font-bold text-xs text-white">
-                  AF
-                </div>
-                <span className="font-semibold text-base tracking-tight text-white">
-                  Muh Asgar Fatwahyudi
-                </span>
-              </div>
-              <p className="text-xs text-white/70 max-w-sm leading-relaxed">
-                Web Developer & peserta Magang Hub sebagai Pranata Komputer (Prakom) di BPVP Kendari. Fokus pada Web Development, Database Architecture, dan Digital Transformation.
-              </p>
-              <div className="text-[11px] text-white/50 font-mono pt-1">
-                3°58&apos;43.8&quot;S 122°31&apos;40.9&quot;E • KENDARI, INDONESIA
-              </div>
+        {/* Top Row: 4 Clean Columns */}
+        <div
+          className="w-full grid grid-cols-2 md:grid-cols-12 gap-8 leading-relaxed"
+          style={{ fontSize: "var(--step-small)" }}
+        >
+          <div className="col-span-2 md:col-span-4 space-y-1.5">
+            <div className="font-medium text-[#f7f7f7]">Muh Asgar Fatwahyudi</div>
+            <div className="text-[#a3b3aa]">
+              Web Developer & Pranata Komputer
             </div>
+            <div className="text-[#a3b3aa]">BPVP Kendari, Sulawesi Tenggara</div>
+          </div>
 
-            {/* Kolom 2: Tautan Navigasi */}
-            <div className="md:col-span-3 space-y-3">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
-                Navigasi
-              </h4>
-              <ul className="space-y-2 text-xs text-white/70">
-                <li>
-                  <a href="#about" className="hover:text-white transition-colors">
-                    Tentang & Institusi
-                  </a>
-                </li>
-                <li>
-                  <a href="#experience" className="hover:text-white transition-colors">
-                    Pengalaman Kerja
-                  </a>
-                </li>
-                <li>
-                  <a href="#projects" className="hover:text-white transition-colors">
-                    Proyek Terpilih
-                  </a>
-                </li>
-                <li>
-                  <a href="#contact-form" className="hover:text-white transition-colors">
-                    Kontak & Diskusi
-                  </a>
-                </li>
-              </ul>
-            </div>
+          <div className="col-span-1 md:col-span-3 space-y-1.5">
+            <div className="font-medium text-[#f7f7f7]">Navigasi</div>
+            <ul className="space-y-1 text-[#a3b3aa]">
+              <li>
+                <a href="#about" className="hover:text-[#f7f7f7] transition-colors">
+                  Tentang & Profil
+                </a>
+              </li>
+              <li>
+                <a href="#projects" className="hover:text-[#f7f7f7] transition-colors">
+                  Proyek Terpilih
+                </a>
+              </li>
+              <li>
+                <a href="#experience" className="hover:text-[#f7f7f7] transition-colors">
+                  Pengalaman Kerja
+                </a>
+              </li>
+              <li>
+                <a href="#contact-form" className="hover:text-[#f7f7f7] transition-colors">
+                  Kontak
+                </a>
+              </li>
+            </ul>
+          </div>
 
-            {/* Kolom 3: Tautan Institusi & Jejaring */}
-            <div className="md:col-span-4 space-y-3">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
-                Jejaring & Komunikasi
-              </h4>
-              <div className="space-y-2 text-xs text-white/70">
-                <div className="flex items-center gap-2">
-                  <Building2 className="w-3.5 h-3.5 text-white/50" />
-                  <span>BPVP Kendari (Magang Hub Prakom)</span>
-                </div>
-                {socialsSec?.data?.github && (
+          <div className="col-span-1 md:col-span-3 space-y-1.5">
+            <div className="font-medium text-[#f7f7f7]">Jejaring</div>
+            <ul className="space-y-1 text-[#a3b3aa]">
+              {socialsSec?.data?.github && (
+                <li>
                   <a
                     href={socialsSec.data.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1 hover:text-[#f7f7f7] transition-colors"
                   >
-                    <GithubIcon className="w-3.5 h-3.5" />
-                    <span>GitHub: Asgarnet11</span>
+                    <span>GitHub</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
-                )}
-                {socialsSec?.data?.linkedin && (
+                </li>
+              )}
+              {socialsSec?.data?.linkedin && (
+                <li>
                   <a
                     href={socialsSec.data.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1 hover:text-[#f7f7f7] transition-colors"
                   >
-                    <LinkedinIcon className="w-3.5 h-3.5" />
-                    <span>LinkedIn: Muh Asgar Fatwahyudi</span>
+                    <span>LinkedIn</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
-                )}
-                {socialsSec?.data?.email && (
-                  <button
-                    type="button"
-                    onClick={() => handleCopyEmail(socialsSec.data.email as string)}
-                    className="flex items-center gap-2 hover:text-white transition-colors cursor-pointer text-left"
-                  >
-                    <Mail className="w-3.5 h-3.5" />
-                    <span>{copiedEmail ? "✓ afatwahyudi@gmail.com Tersalin!" : "afatwahyudi@gmail.com"}</span>
-                  </button>
-                )}
-              </div>
-            </div>
+                </li>
+              )}
+            </ul>
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50 font-mono">
+          <div className="col-span-2 md:col-span-2 space-y-1.5">
+            <div className="font-medium text-[#f7f7f7]">Kontak</div>
+            {socialsSec?.data?.email && (
+              <button
+                type="button"
+                onClick={() => handleCopyEmail(socialsSec.data.email as string)}
+                className="text-left text-[#a3b3aa] hover:text-[#f7f7f7] transition-colors cursor-pointer break-all"
+              >
+                {copiedEmail
+                  ? "Tersalin: afatwahyudi@gmail.com"
+                  : (socialsSec.data.email as string)}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Bottom Row: Monumental Wordmark + Legal */}
+        <div className="w-full pt-20 sm:pt-28 space-y-4">
+          <div
+            className="w-full font-normal uppercase select-none whitespace-nowrap"
+            style={{
+              fontSize: "clamp(3.25rem, 14.5vw, 13.75rem)",
+              lineHeight: 0.85,
+              letterSpacing: "-0.045em",
+              color: "#f7f7f7",
+            }}
+          >
+            MUH ASGAR
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[14px] text-[#a3b3aa]">
             <div>
               © {new Date().getFullYear()} Muh Asgar Fatwahyudi. Hak Cipta Dilindungi.
             </div>
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Sistem Operasional Aktif</span>
+            <div>
+              Foto atmosferik: Orlova Maria, Paul Jarvis, James Forbes & Sebastian Unrau (Unsplash).
             </div>
           </div>
         </div>

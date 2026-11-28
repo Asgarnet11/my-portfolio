@@ -1,52 +1,29 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { useTheme } from "../context/ThemeContext";
-import { Search, Layers, Moon, Sun } from "lucide-react";
+import { Search, Moon, Sun, Menu, X } from "lucide-react";
 
 const CommandPalette = lazy(() => import("./CommandPalette"));
 
-const THEMES = [
-  { id: "terminal", label: "MIDNIGHT", icon: Moon },
-  { id: "editorial", label: "EDITORIAL", icon: Sun },
-] as const;
-
 const LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact-form" },
+  { label: "Tentang", href: "#about" },
+  { label: "Karya", href: "#projects" },
+  { label: "Pengalaman", href: "#experience" },
+  { label: "Kontak", href: "#contact-form" },
 ];
 
 export default function Navbar() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [localTime, setLocalTime] = useState("");
 
   useEffect(() => {
-    const t = setTimeout(() => setMounted(true), 40);
-    return () => clearTimeout(t);
-  }, []);
-
-  useEffect(() => {
-    const updateTime = () => {
-      try {
-        const now = new Intl.DateTimeFormat("id-ID", {
-          timeZone: "Asia/Makassar",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-        }).format(new Date());
-        setLocalTime(now);
-      } catch {
-        const d = new Date();
-        setLocalTime(
-          `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`,
-        );
-      }
+    const onScroll = () => {
+      setScrolled(window.scrollY > window.innerHeight * 0.72);
     };
-    updateTime();
-    const timer = setInterval(updateTime, 1000);
-    return () => clearInterval(timer);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -60,9 +37,13 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
     if (href.startsWith("#")) {
       e.preventDefault();
+      setMenuOpen(false);
       const targetId = href.substring(1);
       if (!targetId) {
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -75,179 +56,131 @@ export default function Navbar() {
     }
   };
 
-  const isTerminal = theme !== "editorial" && theme !== "modern" && theme !== "light";
+  const isTerminal =
+    theme !== "editorial" && theme !== "modern" && theme !== "light";
+
+  const textColor = scrolled ? "var(--ink)" : "#f7f7f7";
 
   return (
-    <div style={{ fontFamily: "var(--font-heading, 'Inter', sans-serif)" }}>
+    <div style={{ fontFamily: "var(--font-body)" }}>
       <header
+        className="fixed top-0 left-0 right-0 z-50 transition-colors duration-300"
         style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 50,
-          transform: mounted ? "translateY(0)" : "translateY(-30px)",
-          opacity: mounted ? 1 : 0,
-          transition: "transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease",
+          backgroundColor: scrolled ? "var(--bg)" : "transparent",
+          color: textColor,
         }}
-        className="w-full px-4 sm:px-6 pt-4 pb-2"
       >
-        <div
-          className="max-w-6xl mx-auto rounded-full backdrop-blur-xl border transition-all duration-300 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3"
-          style={{
-            background: "var(--bg-nav, rgba(26, 26, 36, 0.8))",
-            borderColor: "var(--border-color, rgba(247, 249, 250, 0.12))",
-            boxShadow: "var(--box-shadow)",
-          }}
-        >
-          {/* Logo & Telemetry */}
-          <div className="flex items-center gap-3 shrink-0">
-            <a
-              href="#"
-              onClick={(e) => handleNavClick(e, "#")}
-              aria-label="Asgar Portfolio Home"
-              className="flex items-center gap-2 group text-decoration-none cursor-pointer"
+        <div className="w-full px-6 sm:px-8 py-4 sm:py-5 flex items-center justify-between gap-4">
+          {/* Left Wordmark */}
+          <a
+            href="#"
+            onClick={(e) => handleNavClick(e, "#")}
+            aria-label="Beranda Portofolio Muh Asgar Fatwahyudi"
+            className="text-lg font-medium tracking-[-0.02em] shrink-0"
+            style={{ color: textColor }}
+          >
+            Muh Asgar
+          </a>
+
+          {/* Right Navigation Links & Controls */}
+          <div className="flex items-center gap-6">
+            <nav
+              aria-label="Navigasi Utama"
+              className="hidden md:flex items-center gap-6"
             >
-              <div
-                className="w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-105"
+              {LINKS.map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  onClick={(e) => handleNavClick(e, href)}
+                  className="text-[15px] font-normal hover:opacity-70 transition-opacity"
+                  style={{ color: textColor }}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setPaletteOpen(true)}
+                aria-label="Buka Command Palette"
+                title="Pencarian Cepat (Ctrl+K)"
+                className="inline-flex items-center gap-1.5 text-[14px] px-2.5 py-1.5 rounded cursor-pointer hover:opacity-75 transition-opacity"
                 style={{
-                  background: "var(--badge-bg)",
-                  border: "1px solid var(--badge-border)",
-                  color: "var(--color-accent)",
+                  color: textColor,
                 }}
               >
-                <Layers className="w-4 h-4" />
-              </div>
-              <span
-                className="font-semibold text-sm sm:text-base tracking-tight flex items-center gap-1.5"
-                style={{ color: "var(--color-ink)" }}
-              >
-                ASGAR
-                <span
-                  className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full uppercase tracking-wider"
-                  style={{
-                    background: "var(--badge-bg)",
-                    color: "var(--color-accent)",
-                    border: "1px solid var(--badge-border)",
-                  }}
-                >
-                  ENGINEER
-                </span>
-              </span>
-            </a>
+                <Search className="w-4 h-4" />
+                <span className="hidden sm:inline">Cari</span>
+              </button>
 
-            {/* Live Telemetry / Time Indicator */}
-            <div
-              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono"
-              style={{
-                background: "var(--bg-surface)",
-                border: "1px solid var(--border-color)",
-                color: "var(--color-muted)",
-              }}
-              title="Waktu Lokal Makassar / Kendari (WITA, UTC+8)"
-            >
-              <span
-                className="w-1.5 h-1.5 rounded-full animate-ping shrink-0"
-                style={{ background: "var(--color-accent)" }}
-              />
-              <span style={{ color: "var(--color-ink)" }} className="font-medium">
-                WITA {localTime ? `• ${localTime}` : ""}
-              </span>
+              <button
+                type="button"
+                onClick={() => setTheme(isTerminal ? "editorial" : "terminal")}
+                aria-label={
+                  isTerminal ? "Ganti ke tema terang" : "Ganti ke tema gelap"
+                }
+                title={isTerminal ? "Tema Terang" : "Tema Gelap"}
+                className="inline-flex items-center gap-1.5 text-[14px] px-2.5 py-1.5 rounded cursor-pointer hover:opacity-75 transition-opacity"
+                style={{
+                  color: textColor,
+                }}
+              >
+                {isTerminal ? (
+                  <Sun className="w-4 h-4" />
+                ) : (
+                  <Moon className="w-4 h-4" />
+                )}
+                <span className="hidden sm:inline">
+                  {isTerminal ? "Terang" : "Gelap"}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setMenuOpen((prev) => !prev)}
+                aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+                className="md:hidden inline-flex items-center gap-1 text-[15px] py-1 cursor-pointer"
+                style={{ color: textColor }}
+              >
+                {menuOpen ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <Menu className="w-5 h-5" />
+                )}
+                <span>Menu</span>
+              </button>
             </div>
           </div>
+        </div>
 
-          {/* Navigation Links */}
+        {/* Mobile Menu Drawer */}
+        {menuOpen && (
           <nav
-            aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-1"
+            aria-label="Navigasi Seluler"
+            className="md:hidden px-6 pb-6 pt-2 flex flex-col gap-3"
+            style={{
+              backgroundColor: "var(--bg)",
+              color: "var(--ink)",
+            }}
           >
             {LINKS.map(({ label, href }) => (
               <a
                 key={label}
                 href={href}
                 onClick={(e) => handleNavClick(e, href)}
-                className="px-3.5 py-1.5 text-xs rounded-full font-medium transition-all duration-200 cursor-pointer"
-                style={{
-                  color: "var(--color-muted)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "var(--color-ink)";
-                  e.currentTarget.style.background = "var(--border-subtle)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "var(--color-muted)";
-                  e.currentTarget.style.background = "transparent";
-                }}
+                className="text-lg py-2"
+                style={{ color: "var(--ink)" }}
               >
                 {label}
               </a>
             ))}
           </nav>
-
-          {/* Controls: Command Palette & Theme Switcher */}
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Command Palette Trigger */}
-            <button
-              type="button"
-              onClick={() => setPaletteOpen(true)}
-              aria-label="Buka Command Palette (Ctrl+K)"
-              title="Buka Menu Aksi Cepat (Cmd+K / Ctrl+K)"
-              className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs transition-all duration-200 cursor-pointer active:scale-95"
-              style={{
-                fontFamily: "var(--font-mono, 'JetBrains Mono', monospace)",
-                background: "var(--bg-surface)",
-                border: "1px solid var(--border-color)",
-                color: "var(--color-muted)",
-              }}
-            >
-              <Search className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline text-[11px]">Command</span>
-              <kbd
-                className="text-[10px] px-1.5 py-0.2 rounded font-mono"
-                style={{
-                  background: "var(--border-subtle)",
-                  border: "1px solid var(--border-color)",
-                  color: "var(--color-ink)",
-                }}
-              >
-                ⌘K
-              </kbd>
-            </button>
-
-            {/* Theme Switcher Toggle (Tema-utama / Modern-Design) */}
-            <div
-              className="flex items-center p-1 rounded-full gap-0.5"
-              style={{
-                background: "var(--bg-surface)",
-                border: "1px solid var(--border-color)",
-              }}
-            >
-              {THEMES.map((t) => {
-                const isActive = t.id === "terminal" ? isTerminal : !isTerminal;
-                const IconComponent = t.icon;
-                return (
-                  <button
-                    key={t.id}
-                    onClick={() => setTheme(t.id)}
-                    aria-label={`Ganti ke tema ${t.label}`}
-                    title={`Mode ${t.label}`}
-                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono transition-all duration-200 cursor-pointer ${
-                      isActive ? "font-semibold shadow-sm" : "hover:opacity-80"
-                    }`}
-                    style={{
-                      background: isActive ? "var(--color-accent)" : "transparent",
-                      color: isActive ? "var(--on-accent)" : "var(--color-muted)",
-                    }}
-                  >
-                    <IconComponent className="w-3 h-3" />
-                    <span className="hidden sm:inline">{t.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+        )}
       </header>
 
-      {/* Global Command Palette Dialog */}
       {paletteOpen && (
         <Suspense fallback={null}>
           <CommandPalette

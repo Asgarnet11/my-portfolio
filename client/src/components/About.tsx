@@ -1,201 +1,216 @@
-import { motion, type Variants } from "framer-motion";
-import { Building2, Code2, GraduationCap, CheckCircle } from "lucide-react";
+import { useState } from "react";
+import { motion } from "framer-motion";
 
 interface AboutProps {
   title?: string;
   subtitle?: string;
+  avatarUrl?: string;
   data?: {
     bio?: string;
     skills?: string[];
   };
 }
 
-const skillContainer: Variants = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.03 },
-  },
+const STACK_GROUPS: Record<string, string[]> = {
+  Semua: [
+    "PHP",
+    "Laravel",
+    "TypeScript",
+    "Node.js",
+    "Express",
+    "React",
+    "Next.js",
+    "Tailwind CSS",
+    "PostgreSQL",
+    "MySQL",
+    "REST API",
+    "Git",
+  ],
+  "Backend & Sistem": ["PHP", "Laravel", "Node.js", "Express", "REST API"],
+  "Frontend & UI": ["TypeScript", "React", "Next.js", "Tailwind CSS"],
+  "Database & Alat": ["PostgreSQL", "MySQL", "Git"],
 };
 
-const skillItem: Variants = {
-  hidden: { opacity: 0, y: 6 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.25, ease: "easeOut" },
-  },
-};
+const DEFAULT_AVATAR =
+  "https://relxttjsqsvhesreewha.supabase.co/storage/v1/object/public/portfolio-assets/projects/1789713386781-953399969.webp";
 
-export default function About({ title, subtitle, data }: AboutProps) {
+export default function About({ title, avatarUrl, data }: AboutProps) {
+  const [activeCategory, setActiveCategory] = useState<string>("Semua");
+  const [imgSrc, setImgSrc] = useState<string>(avatarUrl || DEFAULT_AVATAR);
+
+  const bioText =
+    data?.bio ||
+    "Muh Asgar Fatwahyudi adalah Web Developer & Pranata Komputer di BPVP Kendari yang berfokus pada arsitektur backend, database, dan antarmuka web modern.\n\nBerpengalaman merancang aplikasi web, dashboard monitoring, serta integrasi API menggunakan PHP, Laravel, TypeScript, React, Node.js, PostgreSQL, dan MySQL dengan perhatian penuh pada keandalan sistem.";
+
+  const paragraphs = bioText
+    .split("\n\n")
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  const leadParagraph =
+    paragraphs[0] && paragraphs[0].length > 190
+      ? "Muh Asgar Fatwahyudi adalah Web Developer & Pranata Komputer di BPVP Kendari yang berfokus pada rekayasa sistem informasi, database, dan antarmuka web modern."
+      : paragraphs[0];
+
+  const restParagraphs =
+    paragraphs.length > 1
+      ? paragraphs.slice(1)
+      : [
+          "Berpengalaman merancang aplikasi web, dashboard monitoring, serta integrasi API menggunakan PHP, Laravel, TypeScript, React, Node.js, PostgreSQL, dan MySQL.",
+        ];
+
+  const displaySkills =
+    activeCategory === "Semua" && data?.skills && data.skills.length > 0
+      ? data.skills
+      : STACK_GROUPS[activeCategory] || STACK_GROUPS.Semua;
+
   return (
     <section
       id="about"
-      className="py-16 sm:py-20 relative"
+      className="py-24 sm:py-32 px-6 sm:px-8 w-full"
       style={{
-        fontFamily: "var(--font-heading, 'Inter', sans-serif)",
+        fontFamily: "var(--font-body)",
+        color: "var(--ink)",
       }}
     >
-      {/* Paper White Surface Card (Tema-utama.MD: 16px radius, #ffffff surface, 1px #e3e3e2 border) */}
-      <div
-        className="rounded-2xl p-6 sm:p-10 transition-all duration-300 relative border shadow-xs"
-        style={{
-          backgroundColor: "var(--bg-surface)",
-          borderColor: "var(--border-color)",
-        }}
-      >
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
-          {/* Kolom Kiri: Metadata & Editorial Heading */}
-          <div className="md:col-span-5 space-y-5 min-w-0">
-            <motion.div
-              initial={{ opacity: 0, y: -6 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-[460]"
-              style={{
-                backgroundColor: "var(--color-secondary)",
-                color: "var(--on-secondary)",
-              }}
-            >
-              <Building2 className="w-3.5 h-3.5" />
-              <span>Profil & Institusi</span>
-            </motion.div>
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+        {/* Columns 1–3: Section Heading & Three Short Facts */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
+          className="md:col-span-3 space-y-8"
+        >
+          <h2
+            className="font-normal tracking-[-0.03em] leading-[1.05]"
+            style={{
+              fontSize: "var(--step-head)",
+              color: "var(--ink)",
+            }}
+          >
+            {title || "Profil & Fokus"}
+          </h2>
 
-            <motion.h2
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
-              className="text-2xl sm:text-3xl lg:text-4xl font-[460] tracking-[-0.025em] leading-[1.16]"
-              style={{
-                color: "var(--color-ink)",
-              }}
-            >
-              {title || "Mewujudkan Sistem Informasi yang Terstruktur & Andal"}
-            </motion.h2>
-
-            {subtitle && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1, duration: 0.3 }}
-                className="text-sm leading-relaxed font-normal"
-                style={{ color: "var(--color-muted)" }}
+          <div
+            className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-1 gap-4 leading-snug"
+            style={{ fontSize: "var(--step-small)" }}
+          >
+            <div>
+              <div style={{ color: "var(--muted)" }}>Lokasi</div>
+              <div className="font-medium mt-0.5">Kendari, Indonesia</div>
+            </div>
+            <div>
+              <div style={{ color: "var(--muted)" }}>Peran</div>
+              <div className="font-medium mt-0.5">Prakom BPVP Kendari</div>
+            </div>
+            <div>
+              <div style={{ color: "var(--muted)" }}>Kontak</div>
+              <a
+                href="mailto:afatwahyudi@gmail.com"
+                className="font-medium mt-0.5 block underline underline-offset-4 hover:opacity-75 break-words"
               >
-                {subtitle}
-              </motion.p>
-            )}
-
-            {/* Institutional Profile Cards (Editorial Dual-Card) */}
-            <div className="pt-2 space-y-3">
-              <div
-                className="p-4 rounded-xl border flex items-start gap-3"
-                style={{
-                  backgroundColor: "var(--bg-surface-elevated)",
-                  borderColor: "var(--border-color)",
-                }}
-              >
-                <div
-                  className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
-                  style={{
-                    backgroundColor: "var(--color-secondary)",
-                    color: "var(--color-primary)",
-                  }}
-                >
-                  <Building2 className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold" style={{ color: "var(--color-ink)" }}>
-                    BPVP Kendari
-                  </div>
-                  <div className="text-xs mt-0.5 leading-relaxed" style={{ color: "var(--color-muted)" }}>
-                    Magang Hub sebagai Pranata Komputer (Prakom).
-                  </div>
-                </div>
-              </div>
-
-              <div
-                className="p-4 rounded-xl border flex items-start gap-3"
-                style={{
-                  backgroundColor: "var(--bg-surface-elevated)",
-                  borderColor: "var(--border-color)",
-                }}
-              >
-                <div
-                  className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
-                  style={{
-                    backgroundColor: "var(--color-primary)",
-                    color: "var(--on-accent)",
-                  }}
-                >
-                  <GraduationCap className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold" style={{ color: "var(--color-ink)" }}>
-                    Sistem Informasi & Rekayasa Web
-                  </div>
-                  <div className="text-xs mt-0.5 leading-relaxed" style={{ color: "var(--color-muted)" }}>
-                    Spesialisasi pada arsitektur database, REST API, dan tata kelola digital.
-                  </div>
-                </div>
-              </div>
+                afatwahyudi@gmail.com
+              </a>
             </div>
           </div>
+        </motion.div>
 
-          {/* Kolom Kanan: Narasi Bio & Keahlian Utama */}
-          <div className="md:col-span-7 space-y-6 min-w-0">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
-              className="text-sm sm:text-base leading-relaxed font-normal whitespace-pre-line space-y-4"
-              style={{ color: "var(--color-ink)" }}
+        {/* Columns 4–12: Portrait as Drop Cap & Statement Biography */}
+        <div className="md:col-span-9 space-y-10 min-w-0">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
+            className="space-y-6"
+          >
+            <p
+              className="font-normal leading-[1.28] tracking-[-0.015em]"
+              style={{
+                fontSize: "var(--step-lead)",
+                color: "var(--ink)",
+              }}
             >
-              <p>
-                {data?.bio ||
-                  "Saya adalah lulusan Sistem Informasi yang berfokus pada Web Development, Arsitektur Sistem, dan Pengelolaan Database. Saat ini saya menjalani magang hub sebagai Pranata Komputer (Prakom) di BPVP Kendari, berpartisipasi dalam perancangan dan pemeliharaan aplikasi web, dashboard monitoring, serta integrasi API guna mendukung digitalisasi proses kerja."}
+              <img
+                src={imgSrc}
+                onError={() =>
+                  setImgSrc("https://picsum.photos/id/229/400/400")
+                }
+                alt="Potret Muh Asgar Fatwahyudi"
+                width={240}
+                height={240}
+                className="float-left object-cover mr-4 mb-2"
+                style={{
+                  width: "3.6em",
+                  height: "3.6em",
+                  borderRadius: "0px",
+                }}
+              />
+              {leadParagraph}
+            </p>
+
+            {restParagraphs.map((para, idx) => (
+              <p
+                key={idx}
+                className="font-normal leading-[1.55] max-w-[60ch]"
+                style={{
+                  fontSize: "var(--step-body)",
+                  color: "var(--muted)",
+                }}
+              >
+                {para}
               </p>
-            </motion.div>
+            ))}
+          </motion.div>
 
-            {data?.skills && data.skills.length > 0 && (
-              <div className="space-y-3 pt-3 border-t" style={{ borderColor: "var(--border-color)" }}>
-                <div className="flex items-center gap-2">
-                  <Code2 className="w-4 h-4" style={{ color: "var(--color-accent)" }} />
-                  <span
-                    className="text-xs font-medium uppercase tracking-wider"
-                    style={{ color: "var(--color-muted)" }}
+          {/* Interactive Tech Stack Explorer */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: 0.14, ease: "easeOut" }}
+            className="pt-2 space-y-5"
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              {Object.keys(STACK_GROUPS).map((category) => {
+                const isActive = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setActiveCategory(category)}
+                    className="px-4 py-2 rounded-[4px] font-medium cursor-pointer transition-colors"
+                    style={{
+                      fontSize: "var(--step-small)",
+                      backgroundColor: isActive
+                        ? "var(--accent)"
+                        : "var(--surface)",
+                      color: isActive ? "var(--accent-ink)" : "var(--ink)",
+                    }}
                   >
-                    Keahlian Teknis & Alat
-                  </span>
-                </div>
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
 
-                <motion.div
-                  className="flex flex-wrap gap-2"
-                  variants={skillContainer}
-                  initial="hidden"
-                  whileInView="show"
-                  viewport={{ once: true }}
+            <div className="flex flex-wrap gap-2.5">
+              {displaySkills.map((skill) => (
+                <span
+                  key={skill}
+                  className="px-3.5 py-1.5 font-normal"
+                  style={{
+                    fontSize: "var(--step-small)",
+                    backgroundColor: "var(--surface)",
+                    color: "var(--ink)",
+                  }}
                 >
-                  {data.skills.map((skill) => (
-                    <motion.span
-                      key={skill}
-                      variants={skillItem}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border shadow-xs transition-colors"
-                      style={{
-                        backgroundColor: "var(--bg-surface-elevated)",
-                        borderColor: "var(--border-color)",
-                        color: "var(--color-ink)",
-                      }}
-                    >
-                      <CheckCircle className="w-3 h-3 text-emerald-600" />
-                      <span>{skill}</span>
-                    </motion.span>
-                  ))}
-                </motion.div>
-              </div>
-            )}
-          </div>
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
