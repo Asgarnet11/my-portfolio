@@ -1,9 +1,16 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { Send, CheckCircle2, Copy, Check } from "lucide-react";
+import { Send, CheckCircle2, Copy, Check, Mail, ArrowUpRight } from "lucide-react";
 import { api } from "../lib/api";
 
-export default function ContactForm() {
+interface ContactFormProps {
+  socials?: {
+    github?: string;
+    linkedin?: string;
+    email?: string;
+  };
+}
+
+export default function ContactForm({ socials }: ContactFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
@@ -13,8 +20,10 @@ export default function ContactForm() {
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
 
+  const emailAddress = socials?.email || "afatwahyudi@gmail.com";
+
   const copyEmail = () => {
-    navigator.clipboard.writeText("afatwahyudi@gmail.com");
+    navigator.clipboard.writeText(emailAddress);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -39,126 +48,163 @@ export default function ContactForm() {
   };
 
   return (
-    <section
-      id="contact-form"
-      className="w-full py-24 sm:py-32 px-6 sm:px-8"
-      style={{
-        backgroundColor: "var(--field-1)",
-        color: "var(--field-1-ink)",
-        fontFamily: "var(--font-body)",
-      }}
-    >
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        {/* Left Column: Statement & Display Email */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="lg:col-span-6 space-y-8 min-w-0"
-        >
-          <h2
-            className="font-normal tracking-[-0.03em] leading-[0.98]"
+    <section className="py-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Left: Direct Channels */}
+        <div className="lg:col-span-5 space-y-6">
+          <div className="space-y-2">
+            <div
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider"
+              style={{ color: "var(--color-brand)" }}
+            >
+              <Mail className="w-4 h-4" />
+              <span>GET IN TOUCH</span>
+            </div>
+            <h2
+              className="text-3xl sm:text-4xl font-extrabold tracking-tight"
+              style={{ color: "var(--color-ink)" }}
+            >
+              Mari Berkolaborasi
+            </h2>
+            <p
+              className="text-sm sm:text-base leading-relaxed"
+              style={{ color: "var(--color-muted)" }}
+            >
+              Tertarik mendiskusikan proyek web, pengembangan backend, atau peluang kerja sama? Kirimkan pesan langsung di sini.
+            </p>
+          </div>
+
+          <div
+            className="glare-hover p-5 rounded-2xl border space-y-3"
             style={{
-              fontSize: "var(--step-head)",
-              color: "#0d2a1c",
+              backgroundColor: "var(--surface)",
+              borderColor: "var(--border-color)",
             }}
           >
-            Diskusikan Proyek & Kolaborasi
-          </h2>
-
-          <p
-            className="leading-[1.5] max-w-lg"
-            style={{ fontSize: "var(--step-body)", color: "#0d2a1c" }}
-          >
-            Terbuka untuk pengembangan aplikasi web, perancangan arsitektur backend, serta digitalisasi sistem informasi.
-          </p>
-
-          <div className="space-y-3 pt-2">
-            <a
-              href="mailto:afatwahyudi@gmail.com"
-              className="block font-normal tracking-[-0.025em] leading-[1.05] break-all hover:opacity-70 transition-opacity underline underline-offset-8"
-              style={{
-                fontSize: "var(--step-lead)",
-                color: "#0d2a1c",
-              }}
+            <div
+              className="text-xs font-mono uppercase"
+              style={{ color: "var(--color-muted)" }}
             >
-              afatwahyudi@gmail.com
-            </a>
-
-            <button
-              type="button"
-              onClick={copyEmail}
-              className="inline-flex items-center gap-2 text-[15px] font-medium cursor-pointer hover:opacity-75 transition-opacity pt-2"
-              style={{ color: "#0d2a1c" }}
-            >
-              {copied ? (
-                <>
-                  <Check className="w-4 h-4" />
-                  <span>Alamat email tersalin</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4" />
-                  <span>Salin alamat email</span>
-                </>
-              )}
-            </button>
+              Direct Email
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <a
+                href={`mailto:${emailAddress}`}
+                className="text-sm sm:text-base font-bold truncate hover:underline"
+                style={{ color: "var(--color-ink)" }}
+              >
+                {emailAddress}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer shrink-0"
+                style={{
+                  backgroundColor: "var(--badge-bg)",
+                  color: "var(--badge-text)",
+                  border: "1px solid var(--badge-border)",
+                }}
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" />
+                    <span>Tersalin</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Salin</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
-        </motion.div>
 
-        {/* Right Column: Clean High-Contrast Form */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
-          className="lg:col-span-6 min-w-0"
+          <div className="grid grid-cols-2 gap-3">
+            {socials?.github && (
+              <a
+                href={socials.github}
+                target="_blank"
+                rel="noreferrer"
+                className="glare-hover p-4 rounded-xl border flex items-center justify-between text-sm font-semibold hover:opacity-85"
+                style={{
+                  backgroundColor: "var(--surface)",
+                  borderColor: "var(--border-color)",
+                  color: "var(--color-ink)",
+                }}
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="w-4 h-4" style={{ color: "var(--color-brand)" }} />
+              </a>
+            )}
+            {socials?.linkedin && (
+              <a
+                href={socials.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="glare-hover p-4 rounded-xl border flex items-center justify-between text-sm font-semibold hover:opacity-85"
+                style={{
+                  backgroundColor: "var(--surface)",
+                  borderColor: "var(--border-color)",
+                  color: "var(--color-ink)",
+                }}
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="w-4 h-4" style={{ color: "var(--color-brand)" }} />
+              </a>
+            )}
+          </div>
+        </div>
+
+        {/* Right: Form Card */}
+        <div
+          className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border"
+          style={{
+            backgroundColor: "var(--surface)",
+            borderColor: "var(--border-color)",
+          }}
         >
           {success ? (
-            <div
-              className="p-8 space-y-4"
-              style={{
-                backgroundColor: "#0d2a1c",
-                color: "#f7f7f7",
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <CheckCircle2 className="w-6 h-6 shrink-0" style={{ color: "#f6e016" }} />
-                <h3 className="text-2xl font-normal">Pesan Terkirim</h3>
-              </div>
-              <p className="text-[16px] leading-relaxed opacity-90">
-                Terima kasih telah menghubungi. Pesan Anda sudah tercatat dan akan segera saya balas.
+            <div className="py-8 text-center space-y-4">
+              <CheckCircle2
+                className="w-12 h-12 mx-auto"
+                style={{ color: "var(--color-brand)" }}
+              />
+              <h3 className="text-xl font-bold" style={{ color: "var(--color-ink)" }}>
+                Pesan Berhasil Terkirim
+              </h3>
+              <p className="text-sm max-w-md mx-auto" style={{ color: "var(--color-muted)" }}>
+                Terima kasih telah menghubungi. Pesan Anda sudah tersimpan dan akan segera saya balas.
               </p>
               <button
                 type="button"
                 onClick={() => setSuccess(false)}
-                className="px-5 py-2.5 rounded-[4px] text-[15px] font-medium cursor-pointer"
+                className="px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer"
                 style={{
-                  backgroundColor: "#f6e016",
-                  color: "#0d2a1c",
+                  backgroundColor: "var(--color-brand)",
+                  color: "var(--on-accent)",
                 }}
               >
                 Kirim Pesan Lainnya
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
                 <div
-                  className="p-4 text-[15px]"
+                  className="p-3.5 rounded-xl text-xs font-medium"
                   style={{
-                    backgroundColor: "#991b1b",
-                    color: "#f7f7f7",
+                    backgroundColor: "var(--error-bg)",
+                    color: "var(--error-text)",
                   }}
                 >
                   {error}
                 </div>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <label className="block space-y-2">
-                  <span className="block text-[14px] font-medium" style={{ color: "#0d2a1c" }}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label className="block space-y-1.5">
+                  <span className="text-xs font-semibold" style={{ color: "var(--color-muted)" }}>
                     Nama Lengkap
                   </span>
                   <input
@@ -167,17 +213,17 @@ export default function ContactForm() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Nama Anda"
-                    className="w-full px-4 py-3 rounded-[4px] text-[16px] border outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:border-[var(--color-brand)]"
                     style={{
-                      backgroundColor: "#f7f7f7",
-                      borderColor: "rgba(13, 42, 28, 0.25)",
-                      color: "#0d2a1c",
+                      backgroundColor: "var(--bg-surface-elevated)",
+                      borderColor: "var(--border-color)",
+                      color: "var(--color-ink)",
                     }}
                   />
                 </label>
 
-                <label className="block space-y-2">
-                  <span className="block text-[14px] font-medium" style={{ color: "#0d2a1c" }}>
+                <label className="block space-y-1.5">
+                  <span className="text-xs font-semibold" style={{ color: "var(--color-muted)" }}>
                     Email
                   </span>
                   <input
@@ -186,18 +232,18 @@ export default function ContactForm() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="nama@domain.com"
-                    className="w-full px-4 py-3 rounded-[4px] text-[16px] border outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:border-[var(--color-brand)]"
                     style={{
-                      backgroundColor: "#f7f7f7",
-                      borderColor: "rgba(13, 42, 28, 0.25)",
-                      color: "#0d2a1c",
+                      backgroundColor: "var(--bg-surface-elevated)",
+                      borderColor: "var(--border-color)",
+                      color: "var(--color-ink)",
                     }}
                   />
                 </label>
               </div>
 
-              <label className="block space-y-2">
-                <span className="block text-[14px] font-medium" style={{ color: "#0d2a1c" }}>
+              <label className="block space-y-1.5">
+                <span className="text-xs font-semibold" style={{ color: "var(--color-muted)" }}>
                   Subjek
                 </span>
                 <input
@@ -206,17 +252,17 @@ export default function ContactForm() {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Topik diskusi atau proyek"
-                  className="w-full px-4 py-3 rounded-[4px] text-[16px] border outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:border-[var(--color-brand)]"
                   style={{
-                    backgroundColor: "#f7f7f7",
-                    borderColor: "rgba(13, 42, 28, 0.25)",
-                    color: "#0d2a1c",
+                    backgroundColor: "var(--bg-surface-elevated)",
+                    borderColor: "var(--border-color)",
+                    color: "var(--color-ink)",
                   }}
                 />
               </label>
 
-              <label className="block space-y-2">
-                <span className="block text-[14px] font-medium" style={{ color: "#0d2a1c" }}>
+              <label className="block space-y-1.5">
+                <span className="text-xs font-semibold" style={{ color: "var(--color-muted)" }}>
                   Pesan
                 </span>
                 <textarea
@@ -225,11 +271,11 @@ export default function ContactForm() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Ceritakan kebutuhan atau pertanyaan Anda..."
-                  className="w-full px-4 py-3 rounded-[4px] text-[16px] border outline-none resize-y"
+                  className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none resize-y focus:border-[var(--color-brand)]"
                   style={{
-                    backgroundColor: "#f7f7f7",
-                    borderColor: "rgba(13, 42, 28, 0.25)",
-                    color: "#0d2a1c",
+                    backgroundColor: "var(--bg-surface-elevated)",
+                    borderColor: "var(--border-color)",
+                    color: "var(--color-ink)",
                   }}
                 />
               </label>
@@ -237,10 +283,10 @@ export default function ContactForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] text-[16px] font-medium cursor-pointer hover:opacity-90 active:scale-[0.99] transition-[opacity,transform] disabled:opacity-60"
+                className="glare-hover w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold cursor-pointer transition-transform active:scale-95 disabled:opacity-60"
                 style={{
-                  backgroundColor: "#0d2a1c",
-                  color: "#f7f7f7",
+                  backgroundColor: "var(--color-brand)",
+                  color: "var(--on-accent)",
                 }}
               >
                 <Send className="w-4 h-4" />
@@ -248,7 +294,7 @@ export default function ContactForm() {
               </button>
             </form>
           )}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

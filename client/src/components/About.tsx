@@ -1,217 +1,163 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { Code2, Database, Layers, Server } from "lucide-react";
 
 interface AboutProps {
   title?: string;
   subtitle?: string;
-  avatarUrl?: string;
   data?: {
     bio?: string;
     skills?: string[];
   };
 }
 
-const STACK_GROUPS: Record<string, string[]> = {
-  Semua: [
-    "PHP",
-    "Laravel",
-    "TypeScript",
-    "Node.js",
-    "Express",
-    "React",
-    "Next.js",
-    "Tailwind CSS",
-    "PostgreSQL",
-    "MySQL",
-    "REST API",
-    "Git",
-  ],
-  "Backend & Sistem": ["PHP", "Laravel", "Node.js", "Express", "REST API"],
-  "Frontend & UI": ["TypeScript", "React", "Next.js", "Tailwind CSS"],
-  "Database & Alat": ["PostgreSQL", "MySQL", "Git"],
-};
+interface ToolItem {
+  name: string;
+  category: "Backend & API" | "Frontend & UI" | "Database & Tools";
+  role: string;
+}
 
-const DEFAULT_AVATAR =
-  "https://relxttjsqsvhesreewha.supabase.co/storage/v1/object/public/portfolio-assets/projects/1789713386781-953399969.webp";
+const TOOLS: ToolItem[] = [
+  { name: "PHP & Laravel", category: "Backend & API", role: "Enterprise Web & REST API" },
+  { name: "Node.js & Express", category: "Backend & API", role: "Scalable Backend Services" },
+  { name: "RESTful API", category: "Backend & API", role: "System Integration & Auth" },
+  { name: "TypeScript", category: "Frontend & UI", role: "Type-Safe Architecture" },
+  { name: "React & Next.js", category: "Frontend & UI", role: "Interactive Modern UI" },
+  { name: "Tailwind CSS", category: "Frontend & UI", role: "Responsive Design System" },
+  { name: "PostgreSQL", category: "Database & Tools", role: "Relational Data Modeling" },
+  { name: "MySQL", category: "Database & Tools", role: "Query Optimization" },
+  { name: "Supabase & Git", category: "Database & Tools", role: "Cloud Storage & VCS" },
+];
 
-export default function About({ title, avatarUrl, data }: AboutProps) {
-  const [activeCategory, setActiveCategory] = useState<string>("Semua");
-  const [imgSrc, setImgSrc] = useState<string>(avatarUrl || DEFAULT_AVATAR);
+const CATEGORIES = ["Semua", "Backend & API", "Frontend & UI", "Database & Tools"] as const;
 
-  const bioText =
-    data?.bio ||
-    "Muh Asgar Fatwahyudi adalah Web Developer & Pranata Komputer di BPVP Kendari yang berfokus pada arsitektur backend, database, dan antarmuka web modern.\n\nBerpengalaman merancang aplikasi web, dashboard monitoring, serta integrasi API menggunakan PHP, Laravel, TypeScript, React, Node.js, PostgreSQL, dan MySQL dengan perhatian penuh pada keandalan sistem.";
+export default function About({ title, subtitle }: AboutProps) {
+  const [activeTab, setActiveTab] = useState<(typeof CATEGORIES)[number]>("Semua");
 
-  const paragraphs = bioText
-    .split("\n\n")
-    .map((p) => p.trim())
-    .filter(Boolean);
+  const filtered =
+    activeTab === "Semua"
+      ? TOOLS
+      : TOOLS.filter((t) => t.category === activeTab);
 
-  const leadParagraph =
-    paragraphs[0] && paragraphs[0].length > 190
-      ? "Muh Asgar Fatwahyudi adalah Web Developer & Pranata Komputer di BPVP Kendari yang berfokus pada rekayasa sistem informasi, database, dan antarmuka web modern."
-      : paragraphs[0];
-
-  const restParagraphs =
-    paragraphs.length > 1
-      ? paragraphs.slice(1)
-      : [
-          "Berpengalaman merancang aplikasi web, dashboard monitoring, serta integrasi API menggunakan PHP, Laravel, TypeScript, React, Node.js, PostgreSQL, dan MySQL.",
-        ];
-
-  const displaySkills =
-    activeCategory === "Semua" && data?.skills && data.skills.length > 0
-      ? data.skills
-      : STACK_GROUPS[activeCategory] || STACK_GROUPS.Semua;
+  const getIcon = (cat: ToolItem["category"]) => {
+    if (cat === "Backend & API") return Server;
+    if (cat === "Frontend & UI") return Layers;
+    return Database;
+  };
 
   return (
-    <section
-      id="about"
-      className="py-24 sm:py-32 px-6 sm:px-8 w-full"
-      style={{
-        fontFamily: "var(--font-body)",
-        color: "var(--ink)",
-      }}
-    >
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
-        {/* Columns 1–3: Section Heading & Three Short Facts */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="md:col-span-3 space-y-8"
-        >
-          <h2
-            className="font-normal tracking-[-0.03em] leading-[1.05]"
-            style={{
-              fontSize: "var(--step-head)",
-              color: "var(--ink)",
-            }}
-          >
-            {title || "Profil & Fokus"}
-          </h2>
-
+    <section className="py-4 space-y-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="space-y-2">
           <div
-            className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-1 gap-4 leading-snug"
-            style={{ fontSize: "var(--step-small)" }}
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider"
+            style={{ color: "var(--color-brand)" }}
           >
-            <div>
-              <div style={{ color: "var(--muted)" }}>Lokasi</div>
-              <div className="font-medium mt-0.5">Kendari, Indonesia</div>
-            </div>
-            <div>
-              <div style={{ color: "var(--muted)" }}>Peran</div>
-              <div className="font-medium mt-0.5">Prakom BPVP Kendari</div>
-            </div>
-            <div>
-              <div style={{ color: "var(--muted)" }}>Kontak</div>
-              <a
-                href="mailto:afatwahyudi@gmail.com"
-                className="font-medium mt-0.5 block underline underline-offset-4 hover:opacity-75 break-words"
-              >
-                afatwahyudi@gmail.com
-              </a>
-            </div>
+            <Code2 className="w-4 h-4" />
+            <span>TECH STACK & CAPABILITIES</span>
           </div>
-        </motion.div>
-
-        {/* Columns 4–12: Portrait as Drop Cap & Statement Biography */}
-        <div className="md:col-span-9 space-y-10 min-w-0">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
-            className="space-y-6"
+          <h2
+            className="text-3xl sm:text-4xl font-extrabold tracking-tight"
+            style={{ color: "var(--color-ink)" }}
           >
-            <p
-              className="font-normal leading-[1.28] tracking-[-0.015em]"
+            {title || "Tools & Tech Stack"}
+          </h2>
+          <p
+            className="text-sm sm:text-base max-w-2xl"
+            style={{ color: "var(--color-muted)" }}
+          >
+            {subtitle ||
+              "Teknologi utama yang saya gunakan untuk membangun sistem backend yang solid dan antarmuka yang responsif."}
+          </p>
+        </div>
+
+        {/* Category Filter Tabs */}
+        <div
+          className="flex flex-wrap gap-1.5 p-1.5 rounded-xl border self-start"
+          style={{
+            backgroundColor: "var(--bg-surface)",
+            borderColor: "var(--border-color)",
+          }}
+        >
+          {CATEGORIES.map((cat) => {
+            const active = activeTab === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveTab(cat)}
+                className="relative px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors"
+                style={{
+                  color: active ? "var(--on-accent)" : "var(--color-muted)",
+                }}
+              >
+                {active && (
+                  <motion.div
+                    layoutId="tools-filter-pill"
+                    className="absolute inset-0 rounded-lg"
+                    style={{ backgroundColor: "var(--color-brand)" }}
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span className="relative z-10">{cat}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Glare-Hover Tech Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {filtered.map((item, idx) => {
+          const Icon = getIcon(item.category);
+          return (
+            <motion.div
+              key={item.name}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, delay: idx * 0.04 }}
+              className="glare-hover p-5 rounded-2xl border flex items-start gap-4 transition-colors"
               style={{
-                fontSize: "var(--step-lead)",
-                color: "var(--ink)",
+                backgroundColor: "var(--surface)",
+                borderColor: "var(--border-color)",
               }}
             >
-              <img
-                src={imgSrc}
-                onError={() =>
-                  setImgSrc("https://picsum.photos/id/229/400/400")
-                }
-                alt="Potret Muh Asgar Fatwahyudi"
-                width={240}
-                height={240}
-                className="float-left object-cover mr-4 mb-2"
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
                 style={{
-                  width: "3.6em",
-                  height: "3.6em",
-                  borderRadius: "0px",
-                }}
-              />
-              {leadParagraph}
-            </p>
-
-            {restParagraphs.map((para, idx) => (
-              <p
-                key={idx}
-                className="font-normal leading-[1.55] max-w-[60ch]"
-                style={{
-                  fontSize: "var(--step-body)",
-                  color: "var(--muted)",
+                  backgroundColor: "var(--badge-bg)",
+                  border: "1px solid var(--badge-border)",
+                  color: "var(--color-brand)",
                 }}
               >
-                {para}
-              </p>
-            ))}
-          </motion.div>
-
-          {/* Interactive Tech Stack Explorer */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.14, ease: "easeOut" }}
-            className="pt-2 space-y-5"
-          >
-            <div className="flex flex-wrap items-center gap-2">
-              {Object.keys(STACK_GROUPS).map((category) => {
-                const isActive = activeCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setActiveCategory(category)}
-                    className="px-4 py-2 rounded-[4px] font-medium cursor-pointer transition-colors"
-                    style={{
-                      fontSize: "var(--step-small)",
-                      backgroundColor: isActive
-                        ? "var(--accent)"
-                        : "var(--surface)",
-                      color: isActive ? "var(--accent-ink)" : "var(--ink)",
-                    }}
-                  >
-                    {category}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex flex-wrap gap-2.5">
-              {displaySkills.map((skill) => (
+                <Icon className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h3
+                  className="text-base font-bold"
+                  style={{ color: "var(--color-ink)" }}
+                >
+                  {item.name}
+                </h3>
+                <p
+                  className="text-xs mt-1"
+                  style={{ color: "var(--color-muted)" }}
+                >
+                  {item.role}
+                </p>
                 <span
-                  key={skill}
-                  className="px-3.5 py-1.5 font-normal"
+                  className="inline-block mt-2.5 text-[11px] font-mono px-2 py-0.5 rounded"
                   style={{
-                    fontSize: "var(--step-small)",
-                    backgroundColor: "var(--surface)",
-                    color: "var(--ink)",
+                    backgroundColor: "var(--border-subtle)",
+                    color: "var(--color-brand)",
                   }}
                 >
-                  {skill}
+                  {item.category}
                 </span>
-              ))}
-            </div>
-          </motion.div>
-        </div>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );

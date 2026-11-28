@@ -1,9 +1,9 @@
 import { useEffect, useState, lazy, Suspense } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { api } from "../../lib/api";
 import Navbar from "../../components/Navbar";
 import Hero from "../../components/Hero";
 import About from "../../components/About";
-import { ArrowUpRight } from "lucide-react";
 
 const Experience = lazy(() => import("../../components/Experience"));
 const Projects = lazy(() => import("../../components/Projects"));
@@ -39,13 +39,13 @@ const DEFAULT_SECTIONS: Record<string, Section> = {
     key: "hero",
     title: "Muh Asgar Fatwahyudi",
     subtitle:
-      "Web Developer & Pranata Komputer di BPVP Kendari. Membangun arsitektur backend andal & antarmuka web responsif.",
+      "Web Developer & Pranata Komputer (Prakom) di BPVP Kendari. Berfokus pada arsitektur backend, database, REST API, dan antarmuka web modern.",
     data: {
       avatarUrl:
         "https://relxttjsqsvhesreewha.supabase.co/storage/v1/object/public/portfolio-assets/projects/1789713386781-953399969.webp",
       statusBadge: "Magang Hub BPVP Kendari • Prakom",
       ctaPrimaryLink: "#projects",
-      ctaPrimaryText: "Lihat Proyek & Karya",
+      ctaPrimaryText: "Lihat Proyek",
       ctaSecondaryLink: "#contact-form",
       ctaSecondaryText: "Hubungi Saya",
     },
@@ -54,11 +54,11 @@ const DEFAULT_SECTIONS: Record<string, Section> = {
   about: {
     id: "default-about",
     key: "about",
-    title: "Profil & Fokus",
+    title: "Tools & Tech Stack",
     subtitle:
-      "Dedikasi rekayasa perangkat lunak dan manajemen data sistem informasi.",
+      "Teknologi yang saya gunakan untuk merancang sistem backend andal dan antarmuka modern.",
     data: {
-      bio: "Muh Asgar Fatwahyudi adalah lulusan Sistem Informasi yang berfokus pada Web Development, Arsitektur Sistem, dan Pengelolaan Database. Saat ini menjalani Magang Hub sebagai Pranata Komputer (Prakom) di BPVP Kendari, merancang aplikasi web, dashboard monitoring, serta integrasi API guna mendukung digitalisasi proses kerja.\n\nBerpengalaman dalam PHP, Laravel, TypeScript, React, Next.js, Node.js, Express, PostgreSQL, MySQL, dan Tailwind CSS dengan ketelitian pada arsitektur sistem dan kemudahan pengguna.",
+      bio: "Lulusan Sistem Informasi yang berfokus pada Web Development, Arsitektur Sistem, dan Pengelolaan Database.",
       skills: [
         "TypeScript",
         "React",
@@ -91,12 +91,13 @@ const DEFAULT_SECTIONS: Record<string, Section> = {
 export default function Home() {
   const [sections, setSections] =
     useState<Record<string, Section>>(DEFAULT_SECTIONS);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
 
-  const handleCopyEmail = (emailStr: string) => {
-    navigator.clipboard.writeText(emailStr);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+  const navigateTo = (index: number) => {
+    if (index === activeIndex || index < 0 || index > 4) return;
+    setDirection(index > activeIndex ? 1 : -1);
+    setActiveIndex(index);
   };
 
   useEffect(() => {
@@ -113,12 +114,22 @@ export default function Home() {
         console.error("Gagal memuat konten publik:", err);
       }
     };
-
     loadContent();
     return () => {
       isMounted = false;
     };
   }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "ArrowRight") navigateTo(activeIndex + 1);
+      if (e.key === "ArrowLeft") navigateTo(activeIndex - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   const heroSec = sections["hero"];
   const aboutSec = sections["about"];
@@ -126,165 +137,75 @@ export default function Home() {
 
   return (
     <div
-      className="min-h-[100svh] overflow-x-clip transition-colors duration-300"
+      className="relative w-full h-[100svh] overflow-hidden transition-colors duration-300"
       style={{
         backgroundColor: "var(--bg)",
         color: "var(--ink)",
       }}
     >
-      <Navbar />
-
-      <main>
-        {heroSec?.is_active && (
-          <Hero
-            title={heroSec.title}
-            subtitle={heroSec.subtitle}
-            data={heroSec.data}
-          />
-        )}
-
-        {aboutSec?.is_active && (
-          <About
-            title={aboutSec.title}
-            subtitle={aboutSec.subtitle}
-            avatarUrl={heroSec?.data?.avatarUrl}
-            data={aboutSec.data}
-          />
-        )}
-
-        <Suspense fallback={null}>
-          <Projects />
-        </Suspense>
-
-        <Suspense fallback={null}>
-          <Experience />
-        </Suspense>
-
-        <Suspense fallback={null}>
-          <ContactForm />
-        </Suspense>
-      </main>
-
-      {/* Footer: Columns above, monumental wordmark below */}
-      <footer
-        className="w-full px-6 sm:px-8 pt-14 pb-6 flex flex-col justify-between min-h-[75svh]"
-        style={{
-          backgroundColor: "#0d2a1c",
-          color: "#f7f7f7",
-          fontFamily: "var(--font-body)",
-        }}
-      >
-        {/* Top Row: 4 Clean Columns */}
+      {/* Ambient Dot-Grid + Electric Blue Radial Glow */}
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <div className="absolute inset-0 bg-dot-grid opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]" />
         <div
-          className="w-full grid grid-cols-2 md:grid-cols-12 gap-8 leading-relaxed"
-          style={{ fontSize: "var(--step-small)" }}
-        >
-          <div className="col-span-2 md:col-span-4 space-y-1.5">
-            <div className="font-medium text-[#f7f7f7]">Muh Asgar Fatwahyudi</div>
-            <div className="text-[#a3b3aa]">
-              Web Developer & Pranata Komputer
-            </div>
-            <div className="text-[#a3b3aa]">BPVP Kendari, Sulawesi Tenggara</div>
-          </div>
+          className="absolute -top-40 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full blur-[120px] opacity-20"
+          style={{ backgroundColor: "var(--color-brand)" }}
+        />
+      </div>
 
-          <div className="col-span-1 md:col-span-3 space-y-1.5">
-            <div className="font-medium text-[#f7f7f7]">Navigasi</div>
-            <ul className="space-y-1 text-[#a3b3aa]">
-              <li>
-                <a href="#about" className="hover:text-[#f7f7f7] transition-colors">
-                  Tentang & Profil
-                </a>
-              </li>
-              <li>
-                <a href="#projects" className="hover:text-[#f7f7f7] transition-colors">
-                  Proyek Terpilih
-                </a>
-              </li>
-              <li>
-                <a href="#experience" className="hover:text-[#f7f7f7] transition-colors">
-                  Pengalaman Kerja
-                </a>
-              </li>
-              <li>
-                <a href="#contact-form" className="hover:text-[#f7f7f7] transition-colors">
-                  Kontak
-                </a>
-              </li>
-            </ul>
-          </div>
+      <Navbar activeSection={activeIndex} onNavigate={navigateTo} />
 
-          <div className="col-span-1 md:col-span-3 space-y-1.5">
-            <div className="font-medium text-[#f7f7f7]">Jejaring</div>
-            <ul className="space-y-1 text-[#a3b3aa]">
-              {socialsSec?.data?.github && (
-                <li>
-                  <a
-                    href={socialsSec.data.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-[#f7f7f7] transition-colors"
-                  >
-                    <span>GitHub</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </li>
-              )}
-              {socialsSec?.data?.linkedin && (
-                <li>
-                  <a
-                    href={socialsSec.data.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-[#f7f7f7] transition-colors"
-                  >
-                    <span>LinkedIn</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </li>
-              )}
-            </ul>
-          </div>
-
-          <div className="col-span-2 md:col-span-2 space-y-1.5">
-            <div className="font-medium text-[#f7f7f7]">Kontak</div>
-            {socialsSec?.data?.email && (
-              <button
-                type="button"
-                onClick={() => handleCopyEmail(socialsSec.data.email as string)}
-                className="text-left text-[#a3b3aa] hover:text-[#f7f7f7] transition-colors cursor-pointer break-all"
-              >
-                {copiedEmail
-                  ? "Tersalin: afatwahyudi@gmail.com"
-                  : (socialsSec.data.email as string)}
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Bottom Row: Monumental Wordmark + Legal */}
-        <div className="w-full pt-20 sm:pt-28 space-y-4">
-          <div
-            className="w-full font-normal uppercase select-none whitespace-nowrap"
-            style={{
-              fontSize: "clamp(3.25rem, 14.5vw, 13.75rem)",
-              lineHeight: 0.85,
-              letterSpacing: "-0.045em",
-              color: "#f7f7f7",
-            }}
+      {/* Interactive Stage Container */}
+      <main className="relative z-10 w-full h-full">
+        <AnimatePresence mode="wait" custom={direction}>
+          <motion.div
+            key={activeIndex}
+            custom={direction}
+            initial={{ opacity: 0, y: direction * 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: direction * -36 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full h-full overflow-y-auto custom-scrollbar pt-20 pb-28 px-4 sm:px-8"
           >
-            MUH ASGAR
-          </div>
+            <div className="max-w-6xl mx-auto min-h-full flex flex-col justify-center">
+              {activeIndex === 0 && (
+                <Hero
+                  title={heroSec?.title}
+                  subtitle={heroSec?.subtitle}
+                  data={heroSec?.data}
+                  socials={socialsSec?.data}
+                  onNavigate={navigateTo}
+                />
+              )}
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[14px] text-[#a3b3aa]">
-            <div>
-              © {new Date().getFullYear()} Muh Asgar Fatwahyudi. Hak Cipta Dilindungi.
+              {activeIndex === 1 && (
+                <About
+                  title={aboutSec?.title}
+                  subtitle={aboutSec?.subtitle}
+                  data={aboutSec?.data}
+                />
+              )}
+
+              {activeIndex === 2 && (
+                <Suspense fallback={null}>
+                  <Experience />
+                </Suspense>
+              )}
+
+              {activeIndex === 3 && (
+                <Suspense fallback={null}>
+                  <Projects />
+                </Suspense>
+              )}
+
+              {activeIndex === 4 && (
+                <Suspense fallback={null}>
+                  <ContactForm socials={socialsSec?.data} />
+                </Suspense>
+              )}
             </div>
-            <div>
-              Foto atmosferik: Orlova Maria, Paul Jarvis, James Forbes & Sebastian Unrau (Unsplash).
-            </div>
-          </div>
-        </div>
-      </footer>
+          </motion.div>
+        </AnimatePresence>
+      </main>
     </div>
   );
 }
