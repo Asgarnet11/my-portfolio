@@ -52,15 +52,18 @@ export const updateSection = async (req: Request, res: Response) => {
   try {
     const { data: updated, error } = await supabase
       .from("site_sections")
-      .update({
-        title,
-        subtitle,
-        data,
-        display_order,
-        is_active,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("key", key)
+      .upsert(
+        {
+          key,
+          title: title ?? key,
+          subtitle: subtitle ?? "",
+          data: data ?? {},
+          display_order: display_order ?? 99,
+          is_active: is_active ?? true,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "key" },
+      )
       .select()
       .single();
 

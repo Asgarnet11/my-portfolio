@@ -67,19 +67,34 @@ const DEFAULT_EXPERIENCES: ExperienceItem[] = [
 export default function Experience() {
   const [experiences, setExperiences] =
     useState<ExperienceItem[]>(DEFAULT_EXPERIENCES);
+  const [bpvpProjects, setBpvpProjects] =
+    useState<BpvpProjectItem[]>(BPVP_PROJECTS);
   const [expandedProject, setExpandedProject] = useState<number | null>(0);
 
   useEffect(() => {
     let isMounted = true;
     const fetchExperiences = async () => {
       try {
-        const res = await api.get("/experiences/public");
+        const [expRes, secRes] = await Promise.allSettled([
+          api.get("/experiences/public"),
+          api.get("/sections/public"),
+        ]);
         if (
           isMounted &&
-          Array.isArray(res.data?.data) &&
-          res.data.data.length > 0
+          expRes.status === "fulfilled" &&
+          Array.isArray(expRes.value.data?.data) &&
+          expRes.value.data.data.length > 0
         ) {
-          setExperiences(res.data.data);
+          setExperiences(expRes.value.data.data);
+        }
+        if (isMounted && secRes.status === "fulfilled") {
+          const bpvpSec = (secRes.value.data?.data || []).find(
+            (s: { key: string; data?: { items?: BpvpProjectItem[] } }) =>
+              s.key === "bpvp_projects",
+          );
+          if (bpvpSec?.data?.items && Array.isArray(bpvpSec.data.items)) {
+            setBpvpProjects(bpvpSec.data.items);
+          }
         }
       } catch (err) {
         console.error("Gagal mengambil data experience:", err);
@@ -203,7 +218,7 @@ export default function Experience() {
                     <span>Proyek & Sistem yang Dikerjakan di BPVP Kendari</span>
                   </div>
 
-                  {BPVP_PROJECTS.map((proj, pIdx) => {
+                  {bpvpProjects.map((proj, pIdx) => {
                     const isOpen = expandedProject === pIdx;
                     return (
                       <motion.div
