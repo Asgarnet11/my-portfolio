@@ -106,6 +106,7 @@ export default function Home() {
   const [direction, setDirection] = useState(1);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const transitionTimerRef = useRef<number | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const navigateTo = (index: number) => {
@@ -169,6 +170,7 @@ export default function Home() {
   const heroSec = sections["hero"];
   const aboutSec = sections["about"];
   const socialsSec = sections["socials"];
+  const builderPassSec = sections["builder_pass"];
 
   return (
     <div
