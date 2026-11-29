@@ -9,6 +9,7 @@ import {
   Wrench,
   Briefcase,
   FolderGit2,
+  Camera,
   Mail,
 } from "lucide-react";
 
@@ -26,7 +27,8 @@ export const DOCK_ITEMS: DockItem[] = [
   { id: "tools", label: "TOOLS", index: 1, icon: Wrench },
   { id: "experience", label: "EXPERIENCE", index: 2, icon: Briefcase },
   { id: "projects", label: "PROJECTS", index: 3, icon: FolderGit2 },
-  { id: "contact", label: "CONTACT", index: 4, icon: Mail },
+  { id: "moments", label: "MOMENTS", index: 4, icon: Camera },
+  { id: "contact", label: "CONTACT", index: 5, icon: Mail },
 ];
 
 interface NavbarProps {

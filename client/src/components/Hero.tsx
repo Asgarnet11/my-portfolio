@@ -10,6 +10,7 @@ import {
   MapPin,
   Terminal,
 } from "lucide-react";
+import BuilderPassSection from "./BuilderPassSection";
 
 interface HeroProps {
   title?: string;
@@ -357,6 +358,12 @@ export default function Hero({
           </div>
         </a>
       </div>
+
+      {/* Interactive 3D Builder Pass & Radial GitHub Contributions */}
+      <BuilderPassSection
+        avatarUrl={data?.avatarUrl}
+        githubUrl={socials?.github}
+      />
     </section>
   );
 }

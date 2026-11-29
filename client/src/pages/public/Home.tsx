@@ -7,6 +7,7 @@ import About from "../../components/About";
 
 const Experience = lazy(() => import("../../components/Experience"));
 const Projects = lazy(() => import("../../components/Projects"));
+const Moments = lazy(() => import("../../components/Moments"));
 const ContactForm = lazy(() => import("../../components/ContactForm"));
 
 interface SectionData {
@@ -33,7 +34,14 @@ interface Section {
   is_active: boolean;
 }
 
-const SECTION_NAMES = ["ABOUT", "TOOLS", "EXPERIENCE", "PROJECTS", "CONTACT"];
+const SECTION_NAMES = [
+  "ABOUT",
+  "TOOLS",
+  "EXPERIENCE",
+  "PROJECTS",
+  "MOMENTS",
+  "CONTACT",
+];
 
 const DEFAULT_SECTIONS: Record<string, Section> = {
   hero: {
@@ -99,7 +107,7 @@ export default function Home() {
   const transitionTimerRef = useRef<number | null>(null);
 
   const navigateTo = (index: number) => {
-    if (index === activeIndex || isTransitioning || index < 0 || index > 4) {
+    if (index === activeIndex || isTransitioning || index < 0 || index > 5) {
       return;
     }
     setDirection(index > activeIndex ? 1 : -1);
@@ -255,6 +263,12 @@ export default function Home() {
               )}
 
               {activeIndex === 4 && (
+                <Suspense fallback={null}>
+                  <Moments />
+                </Suspense>
+              )}
+
+              {activeIndex === 5 && (
                 <Suspense fallback={null}>
                   <ContactForm socials={socialsSec?.data} />
                 </Suspense>
