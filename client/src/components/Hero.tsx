@@ -10,7 +10,7 @@ import {
   MapPin,
   Terminal,
 } from "lucide-react";
-import BuilderPassSection from "./BuilderPassSection";
+import BuilderPassSection, { type BuilderPassData } from "./BuilderPassSection";
 
 interface HeroProps {
   title?: string;
@@ -28,6 +28,7 @@ interface HeroProps {
     linkedin?: string;
     email?: string;
   };
+  builderPass?: BuilderPassData;
   onNavigate?: (index: number) => void;
 }
 
@@ -46,6 +47,7 @@ export default function Hero({
   subtitle,
   data,
   socials,
+  builderPass,
   onNavigate,
 }: HeroProps) {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -363,6 +365,7 @@ export default function Hero({
       <BuilderPassSection
         avatarUrl={data?.avatarUrl}
         githubUrl={socials?.github}
+        passData={builderPass}
       />
     </section>
   );

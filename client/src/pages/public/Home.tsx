@@ -4,6 +4,7 @@ import { api } from "../../lib/api";
 import Navbar from "../../components/Navbar";
 import Hero from "../../components/Hero";
 import About from "../../components/About";
+import type { BuilderPassData } from "../../components/BuilderPassSection";
 
 const Experience = lazy(() => import("../../components/Experience"));
 const Projects = lazy(() => import("../../components/Projects"));
@@ -105,6 +106,7 @@ export default function Home() {
   const [direction, setDirection] = useState(1);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const transitionTimerRef = useRef<number | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const navigateTo = (index: number) => {
     if (index === activeIndex || isTransitioning || index < 0 || index > 5) {
@@ -223,6 +225,7 @@ export default function Home() {
       <main className="relative z-10 w-full h-full">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
+            ref={scrollContainerRef}
             key={activeIndex}
             custom={direction}
             initial={{ opacity: 0, y: direction * 40 }}
@@ -238,6 +241,7 @@ export default function Home() {
                   subtitle={heroSec?.subtitle}
                   data={heroSec?.data}
                   socials={socialsSec?.data}
+                  builderPass={sections["builder_pass"]?.data as BuilderPassData}
                   onNavigate={navigateTo}
                 />
               )}
@@ -264,7 +268,7 @@ export default function Home() {
 
               {activeIndex === 4 && (
                 <Suspense fallback={null}>
-                  <Moments />
+                  <Moments scrollContainerRef={scrollContainerRef} />
                 </Suspense>
               )}
 

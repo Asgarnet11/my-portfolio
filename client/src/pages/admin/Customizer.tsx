@@ -1,7 +1,15 @@
 import { useEffect, useState, useRef, useCallback } from "react";
 import { api } from "../../lib/api";
 import { compressImageToWebP } from "../../lib/imageCompressor";
-import { Upload, X, User, FileText, Share2, Sliders, Check, RefreshCw } from "lucide-react";
+import { Upload, X, User, FileText, Share2, Sliders, Check, RefreshCw, CreditCard, Camera, Plus, Trash2 } from "lucide-react";
+
+interface MomentAdminItem {
+  id: string;
+  title: string;
+  year: string;
+  imageUrl: string;
+  depth: "front" | "mid" | "back";
+}
 
 interface SectionData {
   statusBadge?: string;
@@ -766,7 +774,479 @@ export default function Customizer() {
             Tidak ada data section ditemukan. Pastikan seeder database sudah dijalankan.
           </div>
         )}
+
+        {/* Builder Pass & GitHub Customizer */}
+        <BuilderPassAdminCard
+          initialData={
+            sections.find((s) => s.key === "builder_pass")?.data || {}
+          }
+          onSaved={(msg) => {
+            setToast(msg);
+            setTimeout(() => setToast(null), 3000);
+          }}
+        />
+
+        {/* Moments Gallery Manager */}
+        <MomentsAdminCard
+          initialSection={sections.find((s) => s.key === "moments")}
+          onSaved={(msg) => {
+            setToast(msg);
+            setTimeout(() => setToast(null), 3000);
+          }}
+        />
       </div>
+    </div>
+  );
+}
+
+function BuilderPassAdminCard({
+  initialData,
+  onSaved,
+}: {
+  initialData: SectionData;
+  onSaved: (msg: string) => void;
+}) {
+  const [passNumber, setPassNumber] = useState(
+    String(initialData.passNumber || "NO. 001"),
+  );
+  const [roleLabel, setRoleLabel] = useState(
+    String(initialData.roleLabel || "Web Developer & Pranata Komputer"),
+  );
+  const [orgLine, setOrgLine] = useState(
+    String(initialData.orgLine || "BPVP Kendari • a2sultra.com"),
+  );
+  const [githubUsername, setGithubUsername] = useState(
+    String(initialData.githubUsername || "Asgarnet11"),
+  );
+  const [coreStack, setCoreStack] = useState(
+    String(
+      initialData.coreStack ||
+        "PHP / Laravel, TypeScript, React, Node.js, PostgreSQL, Python / Streamlit",
+    ),
+  );
+  const [focusSummary, setFocusSummary] = useState(
+    String(
+      initialData.focusSummary ||
+        "Sistem Informasi MCS & PRODIK, Dashboard Monitoring BPVP Kendari, serta Solusi Digital a2sultra.com.",
+    ),
+  );
+  const [saving, setSaving] = useState(false);
+
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      await api.put("/sections/admin/builder_pass", {
+        title: "Builder Pass & GitHub",
+        subtitle: "Konfigurasi kartu 3D Builder Pass & username GitHub",
+        data: {
+          passNumber,
+          roleLabel,
+          orgLine,
+          githubUsername,
+          coreStack,
+          focusSummary,
+        },
+        display_order: 98,
+        is_active: true,
+      });
+      onSaved("Pengaturan Builder Pass & GitHub berhasil disimpan!");
+    } catch {
+      alert("Gagal menyimpan Builder Pass.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div
+      className="p-6 sm:p-8 rounded-2xl border space-y-5"
+      style={{
+        backgroundColor: "var(--bg-surface)",
+        borderColor: "var(--border-color)",
+      }}
+    >
+      <div className="flex items-center gap-2.5">
+        <CreditCard className="w-4 h-4" style={{ color: "var(--color-accent)" }} />
+        <div>
+          <h2 className="text-sm sm:text-base font-bold">
+            Builder Pass 3D &amp; GitHub Activity
+          </h2>
+          <p className="text-xs" style={{ color: "var(--color-muted)" }}>
+            Kustomisasi teks pada kartu ID 3D serta username GitHub untuk grafik kontribusi asli
+          </p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="space-y-1.5">
+          <label className="text-xs font-mono block" style={{ color: "var(--color-muted)" }}>
+            Nomor Kartu (Pass Number)
+          </label>
+          <input
+            type="text"
+            value={passNumber}
+            onChange={(e) => setPassNumber(e.target.value)}
+            className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border outline-none"
+            style={{
+              backgroundColor: "var(--bg-surface-elevated)",
+              borderColor: "var(--border-color)",
+              color: "var(--color-ink)",
+            }}
+          />
+        </div>
+        <div className="space-y-1.5">
+          <label className="text-xs font-mono block" style={{ color: "var(--color-muted)" }}>
+            Username GitHub (untuk Grafik Asli)
+          </label>
+          <input
+            type="text"
+            value={githubUsername}
+            onChange={(e) => setGithubUsername(e.target.value)}
+            className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border outline-none"
+            style={{
+              backgroundColor: "var(--bg-surface-elevated)",
+              borderColor: "var(--border-color)",
+              color: "var(--color-ink)",
+            }}
+          />
+        </div>
+        <div className="space-y-1.5">
+          <label className="text-xs font-mono block" style={{ color: "var(--color-muted)" }}>
+            Label Peran (Front)
+          </label>
+          <input
+            type="text"
+            value={roleLabel}
+            onChange={(e) => setRoleLabel(e.target.value)}
+            className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border outline-none"
+            style={{
+              backgroundColor: "var(--bg-surface-elevated)",
+              borderColor: "var(--border-color)",
+              color: "var(--color-ink)",
+            }}
+          />
+        </div>
+        <div className="space-y-1.5">
+          <label className="text-xs font-mono block" style={{ color: "var(--color-muted)" }}>
+            Baris Institusi / Afiliasi (Front)
+          </label>
+          <input
+            type="text"
+            value={orgLine}
+            onChange={(e) => setOrgLine(e.target.value)}
+            className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border outline-none"
+            style={{
+              backgroundColor: "var(--bg-surface-elevated)",
+              borderColor: "var(--border-color)",
+              color: "var(--color-ink)",
+            }}
+          />
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <label className="text-xs font-mono block" style={{ color: "var(--color-muted)" }}>
+          Core Stack (Sisi Belakang Kartu)
+        </label>
+        <input
+          type="text"
+          value={coreStack}
+          onChange={(e) => setCoreStack(e.target.value)}
+          className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border outline-none"
+          style={{
+            backgroundColor: "var(--bg-surface-elevated)",
+            borderColor: "var(--border-color)",
+            color: "var(--color-ink)",
+          }}
+        />
+      </div>
+
+      <div className="space-y-1.5">
+        <label className="text-xs font-mono block" style={{ color: "var(--color-muted)" }}>
+          Fokus Saat Ini (Sisi Belakang Kartu)
+        </label>
+        <textarea
+          rows={2}
+          value={focusSummary}
+          onChange={(e) => setFocusSummary(e.target.value)}
+          className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border outline-none"
+          style={{
+            backgroundColor: "var(--bg-surface-elevated)",
+            borderColor: "var(--border-color)",
+            color: "var(--color-ink)",
+          }}
+        />
+      </div>
+
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={saving}
+          className="px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-50"
+          style={{
+            backgroundColor: "var(--color-primary)",
+            color: "var(--on-accent)",
+          }}
+        >
+          {saving ? "Menyimpan..." : "Simpan Builder Pass"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function MomentsAdminCard({
+  initialSection,
+  onSaved,
+}: {
+  initialSection?: Section;
+  onSaved: (msg: string) => void;
+}) {
+  const [headline, setHeadline] = useState(
+    initialSection?.title || "Di balik layar, di atas karya.",
+  );
+  const [items, setItems] = useState<MomentAdminItem[]>(
+    Array.isArray(initialSection?.data?.items)
+      ? (initialSection?.data?.items as MomentAdminItem[])
+      : [],
+  );
+  const [title, setTitle] = useState("");
+  const [year, setYear] = useState("2026");
+  const [imageUrl, setImageUrl] = useState("");
+  const [depth, setDepth] = useState<"front" | "mid" | "back">("front");
+  const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const compressed = await compressImageToWebP(file);
+      const fd = new FormData();
+      fd.append("image", compressed);
+      const res = await api.post("/upload/image", fd);
+      setImageUrl(res.data.url);
+    } catch {
+      alert("Gagal mengunggah foto momen.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const persistMoments = async (
+    nextHeadline: string,
+    nextItems: MomentAdminItem[],
+    msg: string,
+  ) => {
+    setSaving(true);
+    try {
+      await api.put("/sections/admin/moments", {
+        title: nextHeadline,
+        subtitle: "Galeri momen & dokumentasi",
+        data: { items: nextItems },
+        display_order: 97,
+        is_active: true,
+      });
+      setItems(nextItems);
+      onSaved(msg);
+    } catch {
+      alert("Gagal menyimpan galeri Moments.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleAdd = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!title.trim() || !imageUrl.trim()) return;
+    const next: MomentAdminItem[] = [
+      ...items,
+      {
+        id: `m-${Date.now()}`,
+        title: title.trim(),
+        year: year.trim() || "2026",
+        imageUrl: imageUrl.trim(),
+        depth,
+      },
+    ];
+    await persistMoments(headline, next, "Momen baru ditambahkan!");
+    setTitle("");
+    setImageUrl("");
+  };
+
+  return (
+    <div
+      className="p-6 sm:p-8 rounded-2xl border space-y-5"
+      style={{
+        backgroundColor: "var(--bg-surface)",
+        borderColor: "var(--border-color)",
+      }}
+    >
+      <div className="flex items-center gap-2.5">
+        <Camera className="w-4 h-4" style={{ color: "var(--color-accent)" }} />
+        <div>
+          <h2 className="text-sm sm:text-base font-bold">
+            Moments Gallery (Parallax Showcase)
+          </h2>
+          <p className="text-xs" style={{ color: "var(--color-muted)" }}>
+            Unggah foto dokumentasi asli (BPVP Kendari, tim, seminar, dll) untuk galeri parallax Moments
+          </p>
+        </div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row gap-3 items-end">
+        <div className="flex-1 w-full space-y-1.5">
+          <label className="text-xs font-mono block" style={{ color: "var(--color-muted)" }}>
+            Headline Tengah Moments
+          </label>
+          <input
+            type="text"
+            value={headline}
+            onChange={(e) => setHeadline(e.target.value)}
+            className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border outline-none"
+            style={{
+              backgroundColor: "var(--bg-surface-elevated)",
+              borderColor: "var(--border-color)",
+              color: "var(--color-ink)",
+            }}
+          />
+        </div>
+        <button
+          type="button"
+          onClick={() => persistMoments(headline, items, "Headline Moments disimpan!")}
+          disabled={saving}
+          className="px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer shrink-0"
+          style={{
+            backgroundColor: "var(--color-primary)",
+            color: "var(--on-accent)",
+          }}
+        >
+          Simpan Headline
+        </button>
+      </div>
+
+      <form onSubmit={handleAdd} className="p-4 rounded-xl border space-y-3" style={{ borderColor: "var(--border-color)", backgroundColor: "var(--bg-surface-elevated)" }}>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input
+            type="text"
+            required
+            placeholder="Judul momen (misal: Tim BPVP Kendari)"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            className="px-3 py-2 text-xs rounded-xl border outline-none"
+            style={{
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-color)",
+              color: "var(--color-ink)",
+            }}
+          />
+          <input
+            type="text"
+            placeholder="Tahun (2026)"
+            value={year}
+            onChange={(e) => setYear(e.target.value)}
+            className="px-3 py-2 text-xs rounded-xl border outline-none"
+            style={{
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-color)",
+              color: "var(--color-ink)",
+            }}
+          />
+          <select
+            value={depth}
+            onChange={(e) => setDepth(e.target.value as "front" | "mid" | "back")}
+            className="px-3 py-2 text-xs rounded-xl border outline-none"
+            style={{
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-color)",
+              color: "var(--color-ink)",
+            }}
+          >
+            <option value="front">Layer Depan (Besar)</option>
+            <option value="mid">Layer Tengah (Sedang)</option>
+            <option value="back">Layer Belakang (Kecil)</option>
+          </select>
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-3 items-center">
+          <input
+            type="url"
+            required
+            placeholder="URL gambar atau unggah file di sebelah kanan"
+            value={imageUrl}
+            onChange={(e) => setImageUrl(e.target.value)}
+            className="flex-1 w-full px-3 py-2 text-xs rounded-xl border outline-none"
+            style={{
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-color)",
+              color: "var(--color-ink)",
+            }}
+          />
+          <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer shrink-0" style={{ borderColor: "var(--border-color)", color: "var(--color-accent)" }}>
+            <Upload className="w-3.5 h-3.5" />
+            <span>{uploading ? "Mengunggah..." : "Unggah Foto"}</span>
+            <input type="file" accept="image/*" className="hidden" onChange={handleUpload} />
+          </label>
+          <button
+            type="submit"
+            disabled={saving || uploading}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer shrink-0"
+            style={{
+              backgroundColor: "var(--color-primary)",
+              color: "var(--on-accent)",
+            }}
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>Tambah</span>
+          </button>
+        </div>
+      </form>
+
+      {items.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {items.map((m) => (
+            <div
+              key={m.id}
+              className="p-3 rounded-xl border flex items-center justify-between gap-3"
+              style={{
+                backgroundColor: "var(--bg-surface-elevated)",
+                borderColor: "var(--border-color)",
+              }}
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <img
+                  src={m.imageUrl}
+                  alt={m.title}
+                  className="w-14 h-10 object-cover rounded-lg shrink-0"
+                />
+                <div className="min-w-0">
+                  <div className="text-xs font-bold truncate">{m.title}</div>
+                  <div className="text-[11px] font-mono" style={{ color: "var(--color-muted)" }}>
+                    {m.year} • {m.depth}
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  persistMoments(
+                    headline,
+                    items.filter((x) => x.id !== m.id),
+                    "Momen dihapus.",
+                  )
+                }
+                className="p-2 rounded-lg cursor-pointer hover:opacity-80"
+                style={{ color: "var(--error-text)" }}
+                aria-label="Hapus momen"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
